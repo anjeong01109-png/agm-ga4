@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구독 · 구독권 | MAN O MAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+<style>
+.terms-list .pr{text-align:right;line-height:1.35;white-space:nowrap}
+.terms-list .pr s{display:block;color:var(--dim);font-size:13px}
+.terms-list .pr em{display:block;color:#e5383b;font-style:normal;font-weight:700;font-size:13px}
+.terms-list .pr b{display:block;font-size:16px;color:var(--gold2)}
+.terms-list .pr small{display:block;color:var(--muted);font-size:12px}
+.order .off{color:#e5383b}
+.order .off b{color:#e5383b}
+.summary .btn{margin-top:18px}
+.modal{position:fixed;inset:0;background:rgba(47,44,40,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--surface);border-radius:18px;padding:28px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h3{font-size:20px;margin-bottom:4px}
+.sheet .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.sheet .sec{margin-bottom:20px}
+.sheet .sec>h4{font-size:16px;margin-bottom:12px;font-weight:600}
+.sheet .row{display:flex;gap:10px;margin-top:18px}
+.sheet .row .btn{flex:1}
+.sheet .totalline{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-radius:12px;background:var(--goldbg);margin-bottom:18px;font-size:14px;color:var(--muted)}
+.sheet .totalline b{font-size:20px;color:var(--gold2)}
+.sheet .totalline .mpick{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.sheet .totalline select{padding:8px 30px 8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.sheet .totalline select:focus{outline:none;border-color:var(--gold)}
+.sheet .totalline .amt{text-align:right;line-height:1.3}
+.sheet .totalline .amt em{display:block;font-style:normal;color:#e5383b;font-size:12.5px;font-weight:700}
+.sheet .totalline .amt s{display:block;color:var(--dim);font-size:12.5px}
+/* 메시지 카드 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:500;background:transparent;transition:.15s}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);color:var(--gold2);font-weight:700}
+.msgs{display:grid;gap:8px;margin-bottom:12px}
+.msgs button{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;line-height:1.5;color:var(--text);background:transparent;transition:.15s}
+.msgs button:hover{border-color:var(--gold)}
+.msgs button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
+.msgs .hintline{font-size:13px;color:var(--dim);padding:2px 2px}
+.field textarea{resize:vertical}
+.card.done{padding:36px 40px}
+.share{margin-top:22px;text-align:left}
+.share h2{font-size:16px;text-align:center;margin-bottom:12px;font-weight:600;letter-spacing:-.02em}
+.share .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.share .opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1.5px solid var(--line);border-radius:14px;font-size:14px;font-weight:600;background:#fff;transition:.15s}
+.share .opts button:hover,.share .opts button:focus-visible{border-color:var(--gold);background:var(--goldbg)}
+.share .opts .ic{font-size:24px;line-height:1}
+.share .pre{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--goldbg);font-size:13.5px;line-height:1.55;white-space:pre-line;color:var(--text)}
+.share .copyrow{display:flex;gap:8px;margin-top:10px}
+.share .copyrow input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:13px}
+.share .copyrow button{padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:13.5px;background:#fff;white-space:nowrap}
+.share .copyrow button:hover{border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;background:var(--text);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:14px;z-index:200;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.card.done.wide{max-width:700px;padding:24px 40px}
+/* 구독 후 진단 결과 화면: 스크롤 없이 한 화면에 다 보이게 크기와 여백을 줄임 */
+main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
+.card.done.wide .big{font-size:34px;line-height:1.2;margin-bottom:2px}
+.card.done.wide h1{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+.card.done.wide .lead{font-size:14.5px}
+.card.done.wide .dg{margin-top:16px;padding-top:18px}
+.card.done.wide .dg h2{font-size:19px;margin-bottom:8px}
+.card.done.wide .dg-cap{margin-bottom:6px}
+.card.done.wide .dg-res{grid-template-columns:96px 1fr;gap:22px}
+.card.done.wide .dg-res svg{max-height:min(250px,34vh)}
+.card.done.wide .dg .btns{margin-top:16px}
+.card.done.wide .dg .btns .btn{min-height:46px}
+@media (max-width:560px){.card.done{padding:28px 22px}}
+.dg{text-align:left;border-top:1px solid var(--line);margin-top:26px;padding-top:26px}
+.dg h2{font-size:21px;letter-spacing:-.03em;font-weight:600;margin-bottom:6px}
+.dg .kick{font-size:13px;color:var(--muted);margin-bottom:6px}
+.dg p.t{color:var(--muted);font-size:15px;margin-bottom:16px}
+.dg .dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dg .dchips span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px}
+.dg .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.dg .btns .btn{flex:1;min-width:150px}
+.dq-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.dq-bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 22px}
+.dq-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.dq-q{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-bottom:16px}
+.dq-opts{display:grid;gap:10px}
+.dq-opts button{text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:transparent;transition:.15s}
+.dq-opts button:hover{border-color:var(--gold)}
+.dq-opts button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
+.dq-back{margin-top:16px;color:var(--muted);font-size:14px;text-decoration:underline;background:none}
+.dg-res{display:grid;grid-template-columns:110px 1fr;gap:26px;align-items:center}
+.dg-res svg{display:block;width:100%;height:auto;max-height:300px}
+.dg-res h2{margin-bottom:12px}
+.dg-cap{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:10px}
+.dg-cap i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:5px}
+.dg-cap b{color:var(--text)}
+.dg-note{font-size:14px;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;color:var(--text)}
+@media (max-width:560px){.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="landing.html" class="logo" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a><div class="navr" id="navr"></div></div></nav>
+
+<main><div class="wrap">
+  <div id="main">
+    <div class="eyebrow">SUBSCRIBE</div>
+    <h1 id="title">구독 · 구독권</h1>
+    <p class="lead">나를 위해 구독하거나, 소중한 사람에게 구독권을 선물해요.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabSub" aria-selected="true">나를 위한 구독</button>
+      <button type="button" role="tab" id="tabGift" aria-selected="false">🎁 구독권 선물하기</button>
+    </div>
+
+    <div class="layout">
+      <form class="card" id="f" novalidate onsubmit="return false">
+        <!-- 나를 위한 구독: 플랜 = 구독 기간 -->
+        <div class="sec" data-for="sub"><h3>플랜</h3><div class="plans terms-list" id="terms"></div></div>
+
+        <!-- 구독권 선물하기: 1·3·6·12개월권 -->
+        <div class="sec" data-for="gift"><h3>구독권</h3><div class="plans terms-list" id="giftTerms"></div>
+          <div class="hint" style="margin-top:10px;font-size:12.5px;color:var(--dim)">받는 분이 피부 진단을 하고 맞춤 조제를 시작해요.</div>
+        </div>
+      </form>
+
+      <aside class="card summary">
+        <h3 style="font-size:16px;margin-bottom:14px">주문 요약</h3>
+        <div class="order" id="order"></div>
+        <div class="hint" id="note" style="font-size:12.5px;color:var(--dim)"></div>
+        <div data-for="sub"><button class="btn btn-gold block" type="button" id="openPay">결제하기</button></div>
+        <div data-for="gift"><button class="btn btn-gold block" type="button" id="openGift">결제하기</button></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="card narrow done" id="doneBox" hidden>
+    <div class="big" id="doneIcon">🎉</div><h1 id="doneTitle"></h1><p class="lead" id="doneText" style="margin-bottom:0"></p>
+    <div class="share" id="shareArea" hidden></div>
+    <div class="row" id="doneRow"></div>
+    <div class="dg" id="diagArea" hidden></div>
+  </div>
+</div></main>
+
+<!-- 결제하기 창 (나를 위한 구독): 배송지 → 결제 수단 → 결제 -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="sheet">
+    <h3 id="pmTitle">결제하기</h3>
+    <p class="sub">배송지를 적고 결제를 진행해요.</p>
+    <form id="pf" novalidate>
+      <div class="totalline"><label class="mpick">플랜 <select id="pmMonths" aria-label="구독 개월 수"></select></label><span class="amt"><s id="pmFull" hidden></s><em id="pmDisc" hidden></em><b id="pmTotal"></b></span></div>
+      <div class="sec"><h4>배송지</h4>
+        <div class="field"><label>받는 분</label><input type="text" name="rname" autocomplete="name" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
+        <div class="field"><label>연락처</label><input type="tel" name="rtel" autocomplete="tel" placeholder="010-0000-0000"><div class="err">연락처를 입력해 주세요.</div></div>
+        <div class="field"><label>주소</label><input type="text" name="addr" autocomplete="street-address" placeholder="도로명 주소"><div class="err">주소를 입력해 주세요.</div></div>
+        <div class="field" style="margin:0"><label>상세 주소</label><input type="text" name="addr2" placeholder="동·호수 등"></div>
+      </div>
+      <div class="sec"><h4>결제 수단</h4>
+        <div class="pays">
+          <label><input type="radio" name="pay2" value="카드" checked>신용·체크카드</label>
+          <label><input type="radio" name="pay2" value="카카오페이">카카오페이</label>
+          <label><input type="radio" name="pay2" value="네이버페이">네이버페이</label>
+          <label><input type="radio" name="pay2" value="토스페이">토스페이</label>
+        </div>
+        <div class="field" style="margin:8px 0 0"><div class="hint">카드 번호는 이 페이지에서 입력하지 않고, 결제창에서 안전하게 입력해요.</div></div>
+      </div>
+      <div class="terms" style="margin-top:0"><label><input type="checkbox" id="agree2"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
+      <div class="field" id="agree2Err" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
+      <div class="row"><button type="button" class="btn btn-line" id="pmClose">닫기</button><button type="submit" class="btn btn-gold" id="pmPay"></button></div>
+    </form>
+  </div>
+</div>
+
+<!-- 결제하기 창 (구독권 선물하기): 선물 정보 → 메시지 카드 → 결제 수단 → 결제 -->
+<div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+  <div class="sheet">
+    <h3 id="gmTitle">선물 정보</h3>
+    <p class="sub">받는 분 정보와 마음을 전할 메시지를 적어 주세요.</p>
+    <form id="gf" novalidate>
+      <div class="totalline"><label class="mpick">구독권 <select id="gmMonths" aria-label="구독권 개월 수"></select></label><span class="amt"><s id="gmFull" hidden></s><em id="gmDisc" hidden></em><b id="gmTotal"></b></span></div>
+      <div class="sec"><h4>받는 분 · 보내는 분</h4>
+        <div class="field"><label>받는 분 이름</label><input type="text" name="to" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
+        <div class="field"><label>받는 분 휴대폰 번호</label><input type="tel" name="gtel" placeholder="010-0000-0000"><div class="hint">선물 도착 문자(링크)가 이 번호로 가요.</div><div class="err">휴대폰 번호를 입력해 주세요.</div></div>
+        <div class="field" style="margin:0"><label>보내는 분 이름</label><input type="text" name="from" placeholder="보내는 분 이름"><div class="err">보내는 분 이름을 입력해 주세요.</div></div>
+      </div>
+
+      <div class="sec"><h4>메시지 카드 <small style="color:var(--dim);font-weight:400">(선택)</small></h4>
+        <div class="chips" id="gmCats" role="group" aria-label="상황 고르기"></div>
+        <div class="msgs" id="gmMsgs"></div>
+        <div class="field" style="margin:0"><label>직접 쓰거나 고른 메시지를 고쳐 쓸 수 있어요 <small style="color:var(--dim)">(<span id="cnt">0</span>/100)</small></label><textarea name="msg" id="msg" rows="3" maxlength="100" placeholder="마음을 담아 직접 적어 보세요"></textarea></div>
+      </div>
+
+      <div class="sec"><h4>전달 시점</h4>
+        <div class="two">
+          <div class="field" style="margin:0"><select name="when" id="when"><option value="now">결제 직후 바로</option><option value="date">날짜 지정</option></select></div>
+          <div class="field" id="dateBox" style="margin:0" hidden><input type="date" name="date" id="date"><div class="err">오늘 이후 날짜를 골라 주세요.</div></div>
+        </div>
+      </div>
+
+      <div class="sec"><h4>결제 수단</h4>
+        <div class="pays">
+          <label><input type="radio" name="pay3" value="카드" checked>신용·체크카드</label>
+          <label><input type="radio" name="pay3" value="카카오페이">카카오페이</label>
+          <label><input type="radio" name="pay3" value="네이버페이">네이버페이</label>
+          <label><input type="radio" name="pay3" value="토스페이">토스페이</label>
+        </div>
+        <div class="field" style="margin:8px 0 0"><div class="hint">카드 번호는 이 페이지에서 입력하지 않고, 결제창에서 안전하게 입력해요.</div></div>
+      </div>
+      <div class="terms" style="margin-top:0"><label><input type="checkbox" id="agree3"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
+      <div class="field" id="agree3Err" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
+      <div class="row"><button type="button" class="btn btn-line" id="gmClose">닫기</button><button type="submit" class="btn btn-gold" id="gmPay"></button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="account.js"></script>
+<script src="diag.js"></script>
+<script>
+const me = Auth.current();
+if (!me) location.replace('signup.html?next=' + encodeURIComponent('subscribe.html' + location.search));
+Auth.renderNav(document.getElementById('navr'));
+
+// 가격(원). 바꾸려면 이 값만 고치면 돼요.
+const SUB_MONTHLY = 19900;   // 나를 위한 구독 월 가격(정가)
+const GIFT_MONTHLY = 19900;  // 구독권 월 가격(정가)
+// 구독 기간(플랜)·구독권 개월별 할인율(%). 선결제 기준. 나를 위한 구독과 선물 구독권에 같이 적용돼요.
+const TERM_DISCOUNT = { 1: 0, 3: 5, 6: 10, 12: 15 };
+// 메시지 카드: 상황별 추천 메시지 (100자 이내)
+const GIFT_MSGS = [
+  { name:'남자친구', icon:'💑', list:[
+    '요즘 피부 신경 쓰는 거 알아. 매일 이거 하나로 끝낼 수 있게, 이번엔 내가 챙겨줄게.',
+    '아침마다 바쁜 우리 자기, 하나만 바르면 끝! 오늘도 멋있게 보내.',
+    '고르기 귀찮아하는 거 다 알지. 내가 대신 골랐어. 매일 더 멋있어져.' ] },
+  { name:'남편', icon:'💍', list:[
+    '늘 가족 챙기느라 본인은 뒷전이었지. 이제 당신 피부도 내가 챙길게. 고마워.',
+    '매일 아침 출근하는 당신에게 작은 응원이야. 오늘도 수고했어, 사랑해.',
+    '우리 오래오래 건강하고 멋있게 살자. 이건 당신을 위한 선물이야.' ] },
+  { name:'생일', icon:'🎂', list:[
+    '생일 축하해! 올해는 피부도 기분도 반짝반짝하길 바라 🎂',
+    '태어나줘서 고마워. 매일 아침 기분 좋게 시작하길 바라며 준비했어.',
+    '생일 선물 고민 많이 했어. 매달 도착하는 선물이면 더 오래 기억될 것 같아서!' ] },
+  { name:'아버지', icon:'👨‍👦', list:[
+    '늘 저희 챙기느라 본인은 뒷전이셨죠. 이제 아버지 피부도 챙기세요. 사랑해요.',
+    '건강하세요, 아버지. 매일 아침 기분 좋게 시작하셨으면 좋겠어요.',
+    '고르기 어려우셨죠? 제가 대신 골랐어요. 편하게 쓰시고 늘 멋지게 계세요.' ] },
+  { name:'기념일', icon:'🎉', list:[
+    '우리 기념일 축하해! 앞으로도 매일 함께하자. 사랑해 💙',
+    '함께한 시간만큼 앞으로도 쭉 곁에서 챙겨줄게. 기념일 축하해.',
+    '특별한 날, 특별한 선물. 오래 쓰는 선물이라 더 마음에 들었으면 좋겠어.' ] },
+  { name:'응원·축하', icon:'💪', list:[
+    '그동안 정말 수고 많았어. 네 노력이 빛나는 날이야. 진심으로 축하해!',
+    '새 출발을 응원해. 첫 출근 날 아침, 이걸로 기분 좋게 시작하길!',
+    '고생 많았어. 이제 너를 위한 시간도 챙겨. 늘 응원할게.' ] },
+  { name:'친구', icon:'🤝', list:[
+    '야, 피부 좀 챙겨라ㅋㅋ 농담이고 늘 고마워. 오래 쓰고 멋있어지자!',
+    '친구야 생일 축하해! 이건 내가 보내는 자기관리 지원금이다 😎',
+    '항상 곁에 있어줘서 고마워. 작지만 마음이 담긴 선물이야.' ] },
+  { name:'고마움·사과', icon:'🙏', list:[
+    '그동안 고마웠다는 말을 이렇게 전해. 늘 건강하고 행복하길 바라.',
+    '미안한 마음을 담았어. 이거 쓰면서 기분 풀리길 바라.',
+    '항상 도와줘서 고마워요. 작은 정성이지만 기분 좋게 받아주세요.' ] }
+];
+
+const won = n => n.toLocaleString('ko-KR') + '원';
+const priceFor = (monthly, months, pct) => Math.round(monthly * months * (1 - pct / 100) / 10) * 10;
+const $ = id => document.getElementById(id), f = $('f'), pf = $('pf'), gf = $('gf');
+const qs = new URLSearchParams(location.search);
+let tab = qs.get('tab') === 'gift' ? 'gift' : 'sub';
+
+pf.rname.value = me ? me.name : ''; pf.rtel.value = me && me.tel || ''; gf.from.value = me ? me.name : '';
+
+const row = (k, v, cls) => { const d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = k; b.textContent = v; d.append(s, b); if (cls) d.className = cls; return d; };
+const termVal = name => { const c = f.querySelector(`input[name=${name}]:checked`); return c ? Number(c.value) : 1; };
+const state = () => {
+  const monthly = tab === 'gift' ? GIFT_MONTHLY : SUB_MONTHLY, months = termVal(tab === 'gift' ? 'gterm' : 'term'), pct = TERM_DISCOUNT[months] || 0;
+  return { months, pct, full: monthly * months, total: priceFor(monthly, months, pct) };
+};
+// 플랜(구독 기간) 카드: 정가(취소선) 아래에 할인율(빨간 글씨), 그 아래에 할인 적용 금액
+function renderTerms(boxId, name, monthly, label) {
+  const box = $(boxId), cur = String(termVal(name));
+  box.textContent = '';
+  Object.keys(TERM_DISCOUNT).forEach(m => {
+    const months = Number(m), pct = TERM_DISCOUNT[m], full = monthly * months, now = priceFor(monthly, months, pct);
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="${name}"><span><b></b><small></small></span><span class="pr"></span>`;
+    const i = l.querySelector('input'); i.value = m; i.checked = m === cur;
+    l.querySelector('b').textContent = months + '개월' + label;
+    l.querySelector('small').textContent = '월 ' + won(Math.round(now / months / 10) * 10) + (months > 1 ? ' 꼴 · 선결제' : '');
+    const pr = l.querySelector('.pr');
+    if (pct) {
+      const s = document.createElement('s'); s.textContent = won(full);
+      const e = document.createElement('em'); e.textContent = pct + '% 할인';
+      const b = document.createElement('b'); b.textContent = won(now);
+      pr.append(s, e, b);
+    } else {
+      const b = document.createElement('b'); b.textContent = won(full);
+      const sm = document.createElement('small'); sm.textContent = '정가';
+      pr.append(b, sm);
+    }
+    box.append(l);
+  });
+}
+function refresh() {
+  if (!f.querySelector('input[name=term]')) renderTerms('terms', 'term', SUB_MONTHLY, '');
+  if (!f.querySelector('input[name=gterm]')) renderTerms('giftTerms', 'gterm', GIFT_MONTHLY, '권');
+  const { months, pct, full, total } = state();
+  document.querySelectorAll('[data-for]').forEach(el => el.hidden = el.dataset.for !== tab);
+  $('tabSub').setAttribute('aria-selected', String(tab === 'sub')); $('tabGift').setAttribute('aria-selected', String(tab === 'gift'));
+  const o = $('order'); o.textContent = '';
+  if (tab === 'gift') {
+    o.append(row('상품', months + '개월 구독권'), row('수량', '1개'));
+    if (pct) { o.append(row('정가', won(full)), row('기간 할인 ' + pct + '%', '-' + won(full - total), 'off')); }
+    $('note').textContent = '받는 분 정보와 메시지 카드는 결제하기를 누르면 적을 수 있어요.';
+  } else {
+    o.append(row('플랜', months + '개월 (선결제)'), row('배송', '월 1회 · 총 ' + months + '회'));
+    if (pct) { o.append(row('정가', won(full)), row('기간 할인 ' + pct + '%', '-' + won(full - total), 'off')); }
+    $('note').textContent = months + '개월치를 한 번에 결제하고 매월 1회 배송돼요. 중도 해지·환불 규정은 출시 시 안내드려요.';
+  }
+  o.append(row('결제 금액', won(total), 'total'));
+}
+const setTab = t => { tab = t; track('subscribe_tab_changed', { tab: t }); refresh(); };
+$('tabSub').onclick = () => setTab('sub'); $('tabGift').onclick = () => setTab('gift');
+f.addEventListener('change', refresh);
+refresh();
+track('subscribe_page_viewed', { tab });
+
+// 결제 창 맨 위: 개월 수를 바꾸면 페이지의 선택도 같이 바뀌고 금액이 다시 계산돼요.
+function fillTop(p, name, suffix) {
+  const { months, pct, full, total } = state(), sel = $(p + 'Months');
+  if (!sel.options.length) Object.entries(TERM_DISCOUNT).forEach(([m, d]) => sel.add(new Option(m + '개월' + suffix + (d ? ` (${d}% 할인)` : ''), m)));
+  sel.value = String(months);
+  $(p + 'Full').hidden = $(p + 'Disc').hidden = !pct;
+  $(p + 'Full').textContent = won(full); $(p + 'Disc').textContent = pct + '% 할인';
+  $(p + 'Total').textContent = won(total); $(p === 'pm' ? 'pmPay' : 'gmPay').textContent = won(total) + ' 결제';
+}
+function bindTop(p, name, suffix) {
+  $(p + 'Months').addEventListener('change', e => {
+    const r = f.querySelector(`input[name=${name}][value="${e.target.value}"]`);
+    if (r) { r.checked = true; refresh(); }
+    fillTop(p, name, suffix); track('checkout_months_changed', { tab: p === 'pm' ? 'sub' : 'gift', months: Number(e.target.value) });
+  });
+}
+const bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
+const phone = v => v.replace(/\D/g, '').length >= 10;
+const done = (icon, title, text, buttons) => {
+  $('doneIcon').textContent = icon; $('doneTitle').textContent = title; $('doneText').textContent = text;
+  const r = $('doneRow'); r.textContent = '';
+  buttons.forEach(([label, href, cls]) => { const a = document.createElement('a'); a.className = 'btn ' + cls; a.textContent = label; a.href = href; r.append(a); });
+  $('shareArea').hidden = true; $('shareArea').textContent = '';
+  $('main').hidden = true; $('doneBox').hidden = false; document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); scrollTo(0, 0);
+};
+
+/* ---------- 나를 위한 구독: 주문 요약 아래 "결제하기" → 결제 창(배송지·결제 수단·동의) ---------- */
+const modal = $('payModal');
+const openPay = () => {
+  const { months, total } = state(); fillTop('pm', 'term', '');
+  pf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree2').checked = false; $('agree2Err').hidden = true;
+  modal.classList.add('open'); track('checkout_opened', { tab: 'sub', months, amount: total });
+  setTimeout(() => (pf.rname.value ? pf.addr : pf.rname).focus(), 50);
+};
+bindTop('pm', 'term', '');
+$('openPay').addEventListener('click', openPay);
+$('pmClose').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+pf.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = [bad(pf.rname, !pf.rname.value.trim()), bad(pf.rtel, !phone(pf.rtel.value)), bad(pf.addr, !pf.addr.value.trim())].every(Boolean);
+  const agreed = $('agree2').checked; $('agree2Err').hidden = agreed;
+  if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
+  const { months, pct, total } = state(), method = pf.pay2.value;
+  track('subscription_started', { months, discount_pct: pct, amount: total, method });
+  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 내 피부에 맞는 캡슐 두 개를 정해 볼게요.`, []);
+  $('doneBox').classList.add('wide'); startDiag();
+});
+
+/* ---------- 구독 후: 피부 진단 결과 확인 → 이대로 진행하기 / 재진단하기 ---------- */
+const D = window.Diag;
+const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
+const diagBox = () => { const a = $('diagArea'); a.hidden = false; a.textContent = ''; return a; };
+function startDiag() {
+  const d = D.load();
+  if (d) renderResult(d, true); else renderIntro(false);
+}
+// 진단 전: 안내 → 진단하기
+function renderIntro(again) {
+  const a = diagBox();
+  a.append(dEl('div', 'kick', again ? '다시 진단해요' : '맞춤 조제를 위한 마지막 단계'),
+    dEl('h2', '', again ? '지금 피부 상태를 다시 알려 주세요' : '피부 진단을 먼저 해 볼까요?'),
+    dEl('p', 't', '질문 6개, 약 30초예요. 답에 따라 내 피부에 맞는 캡슐 두 개를 골라 드려요.'));
+  const chips = dEl('div', 'dchips'); ['브라이트닝', '진정', '수분', '장벽·영양', '피지·모공', '탄력'].forEach(n => chips.append(dEl('span', '', n))); a.append(chips);
+  const btns = dEl('div', 'btns'); btns.append(dBtn('진단하기', 'btn-gold', () => { track('post_checkout_diagnosis_started', { again }); renderQuestion(0, {}, again); }));
+  if (again) btns.append(dBtn('취소', 'btn-line', () => { const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); }));
+  a.append(btns);
+}
+// 질문 6개
+function renderQuestion(i, ans, again) {
+  const a = diagBox(), q = D.QS[i];
+  const top = dEl('div', 'dq-top'); top.append(dEl('span', '', (i + 1) + ' / ' + D.QS.length), dEl('span', '', D.CAPS[q.key].name));
+  const bar = dEl('div', 'dq-bar'), fill = dEl('i'); fill.style.width = ((i + 1) / D.QS.length * 100) + '%'; bar.append(fill);
+  const opts = dEl('div', 'dq-opts'); opts.setAttribute('role', 'group');
+  q.o.forEach((t, v) => {
+    const b = dEl('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(ans[q.key] === v));
+    b.onclick = () => {
+      ans[q.key] = v; opts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      setTimeout(() => {
+        if (i < D.QS.length - 1) return renderQuestion(i + 1, ans, again);
+        const d = { caps: D.pick(ans), ans, at: Date.now() }; D.save(d);
+        track('post_checkout_diagnosis_completed', { capsule_1: d.caps[0], capsule_2: d.caps[1], again });
+        renderResult(d, false);
+      }, 220);
+    };
+    opts.append(b);
+  });
+  const back = dEl('button', 'dq-back', i === 0 ? '처음으로' : '이전'); back.type = 'button';
+  back.onclick = () => i === 0 ? renderIntro(again) : renderQuestion(i - 1, ans, again);
+  a.append(top, bar, dEl('div', 'dq-q', q.q), opts, back);
+}
+// 진단 결과: 이대로 진행하기 / 재진단하기
+function renderResult(d, returning) {
+  const a = diagBox(), [c1, c2] = d.caps, A = D.CAPS[c1], B = D.CAPS[c2];
+  const wrap = dEl('div', 'dg-res'), fig = dEl('div'); fig.innerHTML = D.bottle(c1, c2); // 고정된 이미지 경로만 사용
+  const info = dEl('div');
+  const when = returning && d.at ? new Date(d.at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) + '에 한 진단 결과' : '진단이 끝났어요';
+  info.append(dEl('div', 'kick', when), dEl('h2', '', A.name + ' + ' + B.name));
+  [A, B].forEach(c => {
+    const r = dEl('div', 'dg-cap'), pill = dEl('i'), sp = dEl('span'); pill.style.background = c.color;
+    sp.append(dEl('b', '', c.name), document.createTextNode(' · ' + c.desc)); r.append(pill, sp); info.append(r);
+  });
+  info.append(dEl('div', 'dg-note', D.note(d.caps)));
+  wrap.append(fig, info); a.append(wrap);
+  const btns = dEl('div', 'btns');
+  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => confirmFormula(d, returning)), dBtn('재진단하기', 'btn-line', () => { track('post_checkout_rediagnosis_clicked'); renderIntro(true); }));
+  a.append(btns);
+}
+// 이대로 진행하기
+function confirmFormula(d, returning) {
+  track('formula_confirmed', { capsule_1: d.caps[0], capsule_2: d.caps[1], returning });
+  const a = diagBox(), A = D.CAPS[d.caps[0]], B = D.CAPS[d.caps[1]];
+  const box = dEl('div', 'done'); box.style.padding = '0';
+  box.append(dEl('div', 'big', '✅'), dEl('h2', '', '이 조합으로 준비할게요'),
+    dEl('p', 't', A.name + ' + ' + B.name + ' 캡슐로 첫 조제를 준비해요. 배송 일정은 곧 안내해 드릴게요.'));
+  const row = dEl('div', 'row'); const home = dEl('a', 'btn btn-gold', '홈으로'); home.href = 'landing.html'; row.append(home); box.append(row); a.append(box);
+}
+
+/* ---------- 구독권 선물하기: 주문 요약 아래 "결제하기" → 선물 정보·메시지 카드·결제 ---------- */
+const gmodal = $('giftModal'), msgBox = $('msg');
+let giftCat = -1, giftPick = -1;
+function renderGiftMsgs() {
+  const cats = $('gmCats'), list = $('gmMsgs'); cats.textContent = ''; list.textContent = '';
+  const chip = (label, idx) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(giftCat === idx));
+    b.onclick = () => { giftCat = idx; giftPick = -1; renderGiftMsgs(); if (idx < 0) msgBox.focus(); };
+    cats.append(b);
+  };
+  chip('✍️ 직접 쓰기', -1);
+  GIFT_MSGS.forEach((c, i) => chip(c.icon + ' ' + c.name, i));
+  if (giftCat < 0) {
+    const p = document.createElement('div'); p.className = 'hintline'; p.textContent = '상황을 고르면 추천 메시지가 나와요. 아래 칸에 직접 써도 좋아요.'; list.append(p);
+    return;
+  }
+  GIFT_MSGS[giftCat].list.forEach((m, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = m; b.setAttribute('aria-pressed', String(giftPick === i));
+    b.onclick = () => { giftPick = i; msgBox.value = m; $('cnt').textContent = m.length; renderGiftMsgs(); track('gift_message_selected', { category: GIFT_MSGS[giftCat].name }); };
+    list.append(b);
+  });
+}
+msgBox.addEventListener('input', () => {
+  $('cnt').textContent = msgBox.value.length;
+  if (giftPick >= 0 && msgBox.value !== GIFT_MSGS[giftCat].list[giftPick]) { giftPick = -1; renderGiftMsgs(); }
+});
+$('when').addEventListener('change', e => { $('dateBox').hidden = e.target.value !== 'date'; });
+const openGift = () => {
+  const { months, total } = state(); fillTop('gm', 'gterm', '권');
+  gf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree3').checked = false; $('agree3Err').hidden = true;
+  renderGiftMsgs(); gmodal.classList.add('open'); track('checkout_opened', { tab: 'gift', months, amount: total });
+  setTimeout(() => gf.to.focus(), 50);
+};
+bindTop('gm', 'gterm', '권');
+$('openGift').addEventListener('click', openGift);
+$('gmClose').addEventListener('click', () => gmodal.classList.remove('open'));
+gmodal.addEventListener('click', e => { if (e.target === gmodal) gmodal.classList.remove('open'); });
+gf.addEventListener('submit', e => {
+  e.preventDefault();
+  const today = new Date().toISOString().slice(0, 10), dateOk = gf.when.value !== 'date' || (gf.date.value && gf.date.value >= today);
+  const ok = [bad(gf.to, !gf.to.value.trim()), bad(gf.gtel, !phone(gf.gtel.value)), bad(gf.from, !gf.from.value.trim()), gf.when.value === 'date' ? bad(gf.date, !dateOk) : true].every(Boolean);
+  const agreed = $('agree3').checked; $('agree3Err').hidden = agreed;
+  if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'gift' }); return; }
+  const { months, pct, total } = state(), method = gf.pay3.value, to = gf.to.value.trim(), when = gf.when.value === 'date' ? gf.date.value + '에' : '곧';
+  track('gift_payment_completed', { months, discount_pct: pct, amount: total, method, scheduled: gf.when.value === 'date', has_message: !!msgBox.value.trim(), preset_message: giftPick >= 0 });
+  done('🎁', '선물이 준비됐어요', `${to}님께 ${months}개월 구독권이 ${when} 전달돼요.`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+  showShare({ to, from: gf.from.value.trim(), months, msg: msgBox.value.trim(), tel: gf.gtel.value });
+});
+
+/* ---------- 선물 완료 후: 문자 · 카카오톡 · 이메일로 직접 전하기 ---------- */
+const toastEl = $('toast');
+function toast(t) { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 2800); }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } catch (e) { return false; }
+}
+function showShare(d) {
+  // 선물 정보는 링크 뒤의 # 부분에 담아요 (서버로 보내지 않음) → gift.html 에서 보여줘요
+  const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+  const gid = Math.random().toString(36).slice(2, 10);
+  const link = base + 'gift.html#' + new URLSearchParams({ to: d.to, from: d.from, m: d.months, msg: d.msg, g: gid }).toString();
+  const text = [`${d.from || '내가'}${d.from ? '님이' : ''} ${d.to}님께 맨오브맨 ${d.months}개월 구독권을 선물했어요 🎁`].concat(d.msg ? ['', `"${d.msg}"`] : [], ['', '결제 없이 피부 진단하고 배송지만 적으면 받을 수 있어요.', '선물 받기: ' + link]).join('\n');
+  const subject = `${d.to}님께 선물이 도착했어요 🎁`;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const area = $('shareArea'); area.hidden = false; area.textContent = '';
+  const h = dEl('h2', '', '선물을 직접 전해 보세요'); area.append(h);
+  const opts = dEl('div', 'opts');
+  const opt = (icon, label, fn) => { const b = dEl('button'); b.type = 'button'; b.append(dEl('span', 'ic', icon), document.createTextNode(label)); b.onclick = fn; opts.append(b); };
+  opt('💬', '문자', async () => {
+    track('gift_share_clicked', { channel: 'sms' });
+    const num = String(d.tel).replace(/\D/g, '');
+    await copyText(text);
+    location.href = 'sms:' + num + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
+    if (!mobile) toast('문자 내용을 복사했어요. 휴대폰 문자 앱에 붙여넣어 보내 주세요');
+  });
+  opt('💛', '카카오톡', async () => {
+    track('gift_share_clicked', { channel: 'kakao' });
+    if (mobile && navigator.share) { try { await navigator.share({ title: subject, text, url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    toast((await copyText(text)) ? '내용을 복사했어요. 카카오톡 대화창에 붙여넣어 보내 주세요' : '복사하지 못했어요. 아래 링크를 직접 복사해 주세요');
+  });
+  opt('✉️', '이메일', () => {
+    track('gift_share_clicked', { channel: 'email' });
+    location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  });
+  area.append(opts);
+  area.append(dEl('div', 'pre', text));
+  const row = dEl('div', 'copyrow'), inp = dEl('input'); inp.readOnly = true; inp.value = link; inp.setAttribute('aria-label', '선물 링크'); inp.onfocus = () => inp.select();
+  const cp = dEl('button', '', '링크 복사'); cp.type = 'button';
+  cp.onclick = async () => { track('gift_share_clicked', { channel: 'link' }); toast((await copyText(link)) ? '링크를 복사했어요' : '복사하지 못했어요. 링크를 직접 선택해 복사해 주세요'); };
+  row.append(inp, cp); area.append(row);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); });
+</script>
+</body>
+</html>

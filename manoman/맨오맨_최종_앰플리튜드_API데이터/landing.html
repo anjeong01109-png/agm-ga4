@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="ko" data-sian="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Men O Men · 캡슐 앰플 랜딩 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== 공통 토큰 (시안 1 · 누아르 기본값) ===== */
+:root{
+  --bg:#08080a;--surface:#121215;--line:#26262b;--ink:#f2f2f4;--muted:#8d8d95;
+  --accent:#e4e5ea;--accent-ink:#08080a;--soft:rgba(228,229,234,.08);
+  --glass:rgba(255,255,255,.05);--glass-line:#9a9ca3;--liquid:rgba(170,200,230,.28);
+  --logo:#e4e5ea;
+  --display:"Noto Serif KR","Batang",serif;--body:"Noto Sans KR","Pretendard","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --script:"Pinyon Script","Edwardian Script ITC","Brush Script MT",cursive;
+  --r:16px;--r-btn:999px;--shadow:none;--h1:clamp(34px,5.4vw,60px);--h1w:900;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:16px;transition:background .3s,color .3s}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg{max-width:100%}
+.in{width:min(1120px,100% - 40px);margin:0 auto}
+section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:14px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.22;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:17px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--r-btn);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--accent);transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.line,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.logo{font-family:var(--script);font-size:34px;line-height:1;color:var(--logo);text-decoration:none;white-space:nowrap;letter-spacing:0}
+/* 이미지 로고: 상단·하단은 글자 부분만, 마무리 영역은 전체 로고 */
+.logo img{display:block;width:auto;height:24px}
+.final .logo img{height:auto;width:min(420px,100%);margin:0 auto}
+footer .logo img{height:18px}
+
+/* 네비 */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--muted)}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:13.5px}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* 히어로 */
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:var(--h1);font-weight:var(--h1w);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:13.5px}
+.hero .facts b{display:block;color:var(--ink);font-size:20px;font-family:var(--display)}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+.stage svg.bottle{width:min(220px,60vw);height:auto;position:relative;z-index:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+.stage .tag{position:absolute;z-index:2;font-size:12.5px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);transition:opacity .4s}
+.stage .tag i{width:14px;height:14px;border-radius:50%;flex:none}
+.stage .t1{top:24%;left:4%}.stage .t2{top:48%;right:2%}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}.stage{min-height:360px}}
+.cap{transition:fill .7s ease}
+
+/* 특징 띠 */
+.strip{border-block:1px solid var(--line);padding:0}
+.strip .in{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:26px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font-size:15px;margin-bottom:2px}
+.strip span{color:var(--muted);font-size:13.5px}
+@media (max-width:760px){.strip .in{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}.strip div{border-top:1px solid var(--line)}.strip div:nth-child(-n+2){border-top:0}}
+
+/* 캡슐 라인업 */
+.grid7{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:40px}
+.capcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow)}
+.capcard .pill{width:58px;height:26px;border-radius:999px;position:relative;box-shadow:inset 0 -4px 6px rgba(0,0,0,.18)}
+.capcard .pill::after{content:"";position:absolute;left:10px;top:5px;width:20px;height:6px;border-radius:99px;background:rgba(255,255,255,.55)}
+.capcard{position:relative}
+.capcard.mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mine-badge{position:absolute;top:30px;left:30px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px}
+.cap-note{margin-top:14px;font-size:14px;color:var(--ink)}
+.cap-note[hidden]{display:none}
+.cap-note button{color:var(--muted);text-decoration:underline;font-size:13px;margin-left:6px}
+.capcard h3{font-size:19px;font-family:var(--display)}
+.capcard p{color:var(--muted);font-size:14px}
+.capcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.capcard li{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.capcard li:first-child{background:var(--soft);font-weight:700}
+
+/* 사용법 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .ic{width:64px;height:64px;color:var(--accent);margin-bottom:14px}
+.step small{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.12em}
+.step h3{font-size:19px;margin:4px 0 6px}
+.step p{color:var(--muted);font-size:14px}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* 피부진단 (랜딩 안) */
+.diag{background:var(--soft)}
+.diag .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.diag .side ul{list-style:none;margin-top:24px;display:grid;gap:10px;color:var(--muted);font-size:14.5px}
+.diag .side li::before{content:"—";margin-right:8px;color:var(--accent)}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);min-height:520px}
+.qtop{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700;font-family:var(--mono)}
+.qbar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 24px}
+.qbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.qbox h3{font-size:22px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 16px;border:1.5px solid var(--line);border-radius:calc(var(--r) * .7);text-align:left;font-size:15px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt[aria-pressed="true"] .dot{border:6px solid var(--accent)}
+.qnav{display:flex;gap:10px;margin-top:22px}
+.qnav .btn{flex:1;min-height:48px}
+.qstart{text-align:center;padding:30px 0}
+.qstart .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 26px}
+.qstart .chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+.res{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+.res svg.bottle{width:150px;height:auto}
+.res .kicker{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.14em}
+.res h3{font-size:24px;margin:6px 0 10px}
+.res .pair{display:grid;gap:10px;margin:14px 0}
+.res .pair div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.res .pair i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:4px}
+.res .pair b{color:var(--ink)}
+.res .note{font-size:14px;border-left:2px solid var(--accent);padding-left:12px;margin-top:6px}
+@media (max-width:860px){.diag .in{grid-template-columns:1fr}}
+@media (max-width:520px){.res{grid-template-columns:1fr;justify-items:center;text-align:center}.res .pair div{text-align:left}}
+
+/* 추천 조합 */
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:40px}
+.combo{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;background:var(--surface);box-shadow:var(--shadow)}
+.combo svg{width:56px;height:auto}
+.combo b{display:block;font-size:15px}
+.combo span{color:var(--muted);font-size:13px}
+
+/* 마무리 */
+.final{text-align:center}
+.final .logo{font-size:64px;display:block;margin-bottom:18px}
+.final .lead{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted);font-size:12.5px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:26px}
+
+/* ===== 시안 2 · 라보 (화이트 랩, 모눈, 리포트) ===== */
+[data-sian="2"]{--bg:#f4f6f7;--surface:#ffffff;--line:#d5dde2;--ink:#0f1e28;--muted:#5b6973;--accent:#0f1e28;--accent-ink:#ffffff;--soft:#e8eef1;
+  --glass:#ffffff;--glass-line:#0f1e28;--liquid:#d4e8f4;--logo:#0f1e28;--display:"Noto Sans KR",sans-serif;--r:6px;--r-btn:6px;--h1w:700;color-scheme:light}
+[data-sian="2"] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+[data-sian="2"] section:not(.hero){background:color-mix(in srgb,var(--bg) 92%,transparent)}
+[data-sian="2"] .diag{background:var(--soft)}
+[data-sian="2"] .hero h1 em{background:linear-gradient(transparent 62%,#ffe45c 62%);color:inherit}
+[data-sian="2"] .stage .tag{border-radius:4px;font-family:var(--mono);font-weight:500}
+[data-sian="2"] .step{border-top-width:1px}
+
+/* ===== 시안 3 · 캡슐 팝 (밝고 동글, 캡슐 컬러 전면) ===== */
+[data-sian="3"]{--bg:#f3f0ff;--surface:#ffffff;--line:#e0d8fb;--ink:#1d1340;--muted:#6a6290;--accent:#7a3fe0;--accent-ink:#ffffff;--soft:#ebe4ff;
+  --glass:#ffffff;--glass-line:#1d1340;--liquid:#e3dbff;--logo:#1d1340;--display:"Noto Sans KR",sans-serif;--r:28px;--r-btn:999px;--h1w:900;--shadow:0 10px 30px rgba(122,63,224,.10);color-scheme:light}
+[data-sian="3"] .hero .in{grid-template-columns:1fr;text-align:center;justify-items:center}
+[data-sian="3"] .hero .lead{margin:0 auto}
+[data-sian="3"] .hero .cta,[data-sian="3"] .hero .facts{justify-content:center}
+[data-sian="3"] .hero{padding-top:40px}
+[data-sian="3"] .stage{order:-1;min-height:280px;width:100%}
+[data-sian="3"] .stage svg.bottle{width:130px}
+[data-sian="3"] .stage .t1{left:auto;right:calc(50% + 80px);top:30%}
+[data-sian="3"] .stage .t2{right:auto;left:calc(50% + 80px);top:55%}
+@media (max-width:620px){[data-sian="3"] .stage .tag{display:none}}
+[data-sian="3"] .stage::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:conic-gradient(#f2d82e,#2fa84f,#3a9be8,#8a4fd8,#e8508f,#f08a3c,#f2d82e);opacity:.28;filter:blur(30px)}
+[data-sian="3"] .strip{border:0}
+[data-sian="3"] .strip .in{gap:10px}
+[data-sian="3"] .strip div{border:0!important;background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
+[data-sian="3"] .step{border:0;background:var(--surface);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+[data-sian="3"] .capcard .pill{width:80px;height:34px}
+
+/* ===== 시안 4 · 미드나잇 글래스 (딥블루, 유리 빛) ===== */
+[data-sian="4"]{--bg:#070c19;--surface:rgba(255,255,255,.04);--line:rgba(159,215,255,.16);--ink:#eef3fb;--muted:#8c9ab6;--accent:#9fd7ff;--accent-ink:#07101f;--soft:rgba(159,215,255,.07);
+  --glass:rgba(160,210,255,.07);--glass-line:#9fd7ff;--liquid:rgba(120,190,255,.32);--logo:#cfeaff;--display:"Noto Sans KR",sans-serif;--r:20px;--r-btn:999px;--h1w:300;--h1:clamp(36px,6vw,68px);color-scheme:dark}
+[data-sian="4"] body{background:radial-gradient(80% 60% at 75% 10%,#13244a 0%,var(--bg) 60%) fixed}
+[data-sian="4"] .hero h1 em{font-weight:700;color:var(--accent)}
+[data-sian="4"] .stage::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(159,215,255,.35),transparent 65%)}
+[data-sian="4"] .capcard,[data-sian="4"] .qbox,[data-sian="4"] .combo{backdrop-filter:blur(12px)}
+[data-sian="4"] .step{border-top:1px solid var(--line)}
+[data-sian="4"] .logo{text-shadow:0 0 18px rgba(159,215,255,.45)}
+
+/* ===== 시안 5 · 아이보리 잉크 (클래식 필기체 로고에 맞춘 고전 톤) ===== */
+[data-sian="5"]{--bg:#f1eee7;--surface:#f8f6f1;--line:#d4cec1;--ink:#1e2723;--muted:#68706a;--accent:#264d3e;--accent-ink:#f8f6f1;--soft:#e7e3d8;
+  --glass:#fbfaf6;--glass-line:#1e2723;--liquid:#dbe6dd;--logo:#1e2723;--display:"Noto Serif KR",serif;--r:0px;--r-btn:0px;--h1w:700;color-scheme:light}
+[data-sian="5"] .hero .in{grid-template-columns:.85fr 1.15fr}
+[data-sian="5"] .stage{order:-1;border:1px solid var(--line);min-height:460px}
+[data-sian="5"] .hero h1 em{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
+@media (min-width:621px){[data-sian="5"] .stage .t1{left:8px;right:auto;top:5%}}
+[data-sian="5"] .eyebrow{font-family:var(--display);text-transform:none;letter-spacing:.08em;font-size:13px}
+[data-sian="5"] .capcard .pill{border-radius:999px}
+[data-sian="5"] .final .logo{font-size:84px}
+@media (max-width:860px){[data-sian="5"] .hero .in{grid-template-columns:1fr}}
+
+/* ===== 추가 섹션: 성분 안전 / 제조 과정 / 사용자 후기 (모두 예시 데이터) ===== */
+.mx{--pink:#d9a5b6;border-top:1px solid var(--line);scroll-margin-top:68px}
+.mx .in{min-width:0}
+.mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
+.mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
+.mx-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:26px}
+.mx-pills li{border:1px solid var(--pink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+
+/* 성분 */
+.ig-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 22px}
+.ig-tabs button,.rv-filters button{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;min-height:42px}
+.ig-tabs button[aria-selected="true"],.rv-filters button[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#0a0a0b}
+.ig-panel h3{font-size:24px;margin-bottom:4px}
+.ig-desc{color:var(--muted)}
+.ig-core{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:14px}
+.ig-core li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+.ig-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.ig-sum div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.ig-sum span{display:block;color:var(--muted);font-size:12.5px}
+.ig-sum b{font-size:26px}
+.ig-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.ig-table th,.ig-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ig-table th{color:var(--muted);font-size:12.5px;font-weight:700}
+.ig-table td:first-child{color:var(--muted);width:52px}
+.ig-key{display:inline-block;margin-left:8px;background:var(--pink);color:#0a0a0b;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}
+.ig-check{color:var(--pink);font-weight:700}
+.ig-none{color:var(--muted)}
+.ig-more{margin-top:14px;width:100%}
+.ig-warn{margin-top:16px;border:1px solid var(--pink);border-radius:var(--r);padding:18px 20px}
+.ig-warn h4{font-size:15px;margin-bottom:6px}
+.ig-warn ul{list-style:none;color:var(--muted);font-size:14px}
+.ig-warn li b{color:var(--ink)}
+@media (max-width:760px){
+  .ig-sum{grid-template-columns:1fr 1fr}
+  /* 표를 카드형으로 */
+  .ig-table{background:none;border:0;display:block}
+  .ig-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ig-table tbody{display:grid;gap:10px}
+  .ig-table tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .ig-table td{display:grid;grid-template-columns:76px 1fr;gap:10px;border:0;padding:3px 0}
+  .ig-table td:first-child{width:auto}
+  .ig-table td::before{content:attr(data-label);color:var(--muted);font-size:12px}
+  .ig-table td>span{min-width:0;overflow-wrap:anywhere}
+}
+
+/* 제조 과정 */
+.md-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;list-style:none}
+.md-steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.md-steps small{font-family:var(--mono);color:var(--pink);font-size:12px;letter-spacing:.12em}
+.md-steps h3{font-size:18px;margin:6px 0}
+.md-steps p{color:var(--muted);font-size:14px}
+@media (max-width:760px){.md-steps{grid-template-columns:1fr 1fr;gap:10px}.md-steps li{padding:16px}}
+
+/* 후기 */
+.rv-sum{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:28px;align-items:flex-end}
+.rv-sum div{color:var(--muted);font-size:13px}
+.rv-sum b{display:block;color:var(--ink);font-size:28px;line-height:1.3}
+.rv-stars{color:var(--pink);letter-spacing:2px}
+.rv-filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+.rv-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none}
+.rv-list li{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.rv-who{align-self:flex-start;border:1px solid var(--pink);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700}
+.rv-meta{color:var(--muted);font-size:12.5px}
+.rv-text{font-size:15px;flex:1}
+.rv-item{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){
+  /* 모바일은 가로 스와이프 */
+  .rv-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
+  .rv-list li{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* 구독하기 버튼 + 이름띠(리본) */
+.hero .cta{margin-top:44px;align-items:center}
+.sub-btn{position:relative;min-width:220px;min-height:62px;font-size:18px}
+.sub-btn .ribbon{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;
+  background:#d9a5b6;color:#0a0a0b;font-size:13px;font-weight:900;line-height:1;padding:7px 20px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+
+/* 시안 선택 바 */
+.facewrap{display:grid;gap:18px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.fm-head .kicker{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.14em}
+.fm-head h4{font-family:var(--display);font-size:18px;margin:4px 0 0;line-height:1.3}
+.fm-card{position:relative;width:min(460px,100%);margin:0 auto;background:#f3f1ed;border-radius:calc(var(--r) * .8);overflow:hidden;line-height:0;border:1px solid var(--line)}
+.fm-svg{width:100%;height:auto;display:block}
+.fm-layer,.fm-tag,.fm-pin{transition:opacity .35s}
+.fm-z{transform-box:fill-box;transform-origin:center;animation:fmCycle 6.4s ease-in-out infinite both;animation-delay:calc(var(--d,0s) + var(--b,0s))}
+.fm-pin,.fm-tag{animation:fmFade 6.4s ease-in-out infinite both;animation-delay:calc(var(--b,0s) + .4s)}
+.is-off{opacity:0 !important;pointer-events:none}
+.fm-row.is-off{opacity:.25 !important}
+.fm-still .fm-z,.fm-still .fm-pin,.fm-still .fm-tag{animation:none}
+.fm-ping{transform-box:fill-box;transform-origin:center;animation:fmPing 2.6s ease-out infinite}
+@keyframes fmCycle{0%{opacity:0;transform:scale(.55)}16%{opacity:1;transform:scale(1)}74%{opacity:1;transform:scale(1)}92%{opacity:0;transform:scale(.9)}100%{opacity:0;transform:scale(.55)}}
+@keyframes fmFade{0%,6%{opacity:0}18%,74%{opacity:1}92%,100%{opacity:0}}
+@keyframes fmPing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fm-z,.fm-pin,.fm-tag,.fm-ping{animation:none}.fm-ping{opacity:0}}
+.fm-tag{position:absolute;transform:translateY(-50%);width:24%;font-size:11.5px;line-height:1.35;color:#1d1d22;background:rgba(255,255,255,.94);border:1.5px solid var(--c);border-radius:10px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fm-tag.l{left:2%}.fm-tag.r{right:2%}
+.fm-tag b{display:flex;align-items:center;gap:5px;font-size:12px;margin-bottom:1px}
+.fm-tag b i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.fm-tag span{color:#55555d}
+.fm-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fm-tabs button{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;transition:border-color .15s,background .15s}
+.fm-tabs button i{width:10px;height:10px;border-radius:50%}
+.fm-tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.fm-legend{display:grid;gap:10px;width:min(460px,100%);margin:0 auto}
+.fm-row{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);transition:opacity .3s}
+.fm-row i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:4px}
+.fm-row b{color:var(--ink)}
+.fm-row small{font-size:12.5px}
+.fm-note{font-size:12px;color:var(--muted);text-align:center}
+.fm-motion,.fm-txt{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted)}
+@media (max-width:480px){.fm-tag{font-size:10px;padding:4px 6px}.fm-tag b{font-size:10.5px}}
+
+.side-fig{margin-top:28px;width:100%}
+.side-fig:empty{display:none}
+.side-fig .facewrap{margin-top:0;padding-top:20px;gap:14px}
+.fm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fm-fold{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.is-fold .fm-body{display:none}
+.fm-body{display:grid;gap:14px}
+.facewrap:not(.show-text) .fm-legend,.facewrap:not(.show-text) .fm-note{display:none}
+.diag .in{align-items:stretch}
+.diag .side{display:flex;flex-direction:column}
+.side-fig .facewrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.side-fig .fm-body{flex:1;display:flex;flex-direction:column;min-height:0}
+.side-fig .fm-card{flex:1;min-height:260px;width:100%;position:relative;display:block}
+.side-fig .fm-svg{position:absolute;inset:0;width:100%;height:100%}
+.side-fig .fm-legend{width:100%}
+.diag .side{position:relative}
+.side-fig{position:absolute;inset:0;margin:0;z-index:3;display:flex}
+.side-fig .facewrap{width:100%;height:100%;padding:16px;gap:12px;margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.side-fig .fm-card{min-height:0}
+.side-fig:has(.is-fold){pointer-events:none;background:none}
+.side-fig .facewrap.is-fold{background:none;border:0;box-shadow:none;padding:0;justify-content:flex-end;align-items:flex-end}
+.side-fig .facewrap.is-fold .fm-head{pointer-events:auto}
+.side-fig .facewrap.is-fold .fm-body{display:none}
+.diag .in{gap:0}
+.diag .side{padding-right:40px}
+.side-fig .facewrap{position:relative;border-radius:var(--r) 0 0 var(--r);border-right:0}
+.diag .in:has(.side-fig .facewrap) .qbox{border-radius:0 var(--r) var(--r) 0}
+.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{position:absolute;right:-27px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:18px 6px;font-size:12px;border-radius:0 12px 12px 0;border-left:0;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);pointer-events:auto;z-index:4}
+.side-fig .facewrap.is-fold{justify-content:flex-start;align-items:stretch}
+.side-fig .facewrap .fm-fold{white-space:nowrap}
+.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:28px;height:104px;padding:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1}
+.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:34px;min-width:34px;max-width:34px;right:-33px}
+@keyframes fmIn{from{opacity:0}to{opacity:1}}
+.fm-z{animation:fmIn .7s ease-out both;animation-delay:var(--d,0s)}
+.fm-pin,.fm-tag,.fm-tagfo{animation:fmIn .7s ease-out both;animation-delay:.3s}
+.fm-tagfo{overflow:visible;transition:opacity .35s}
+.fm-tw{width:100%;height:100%;display:flex;align-items:center}
+.fm-tw.l{justify-content:flex-end}.fm-tw.r{justify-content:flex-start}
+.fm-tg{box-sizing:border-box;max-width:100%;font-size:21px;line-height:1.35;color:#1d1d22;background:rgba(255,255,255,.95);border:2.5px solid var(--c);border-radius:16px;padding:10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.fm-tg b{display:flex;align-items:center;gap:8px;font-size:24px;margin-bottom:2px}
+.fm-tg b i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.fm-tg span{color:#55555d}
+.fm-ping{animation:none;opacity:0}
+.fm-motion{display:none}
+@media (max-width:860px){.diag .in{gap:48px}.diag .side{padding-right:0}.side-fig .facewrap{border-radius:var(--r);border-right:1px solid var(--line)}.diag .in:has(.side-fig .facewrap) .qbox{border-radius:var(--r)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{position:static;transform:none;writing-mode:horizontal-tb;padding:6px 12px;border-radius:999px;border-left:1.5px solid var(--accent)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:auto;min-width:0;max-width:none;height:auto;padding:6px 12px}.side-fig .facewrap.is-fold{align-items:flex-end}}
+.side-fig .facewrap.is-fold .fm-head>div{display:none}
+.side-fig .facewrap.is-fold .fm-fold{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:9px 16px;font-size:13px}
+/* 진단 시작 카드: 박스 안에서 위쪽에 몰리지 않게 세로 가운데로 */
+.qbox:has(.qstart){display:flex;align-items:center;justify-content:center}
+.qbox .qstart{width:100%;padding:0}
+/* 휴대폰: 얼굴 지도를 진단 결과 아래에 크게 */
+@media (max-width:860px){
+.diag .in{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.diag .side{display:contents}
+.diag .qbox{order:1;margin-top:28px;min-height:0;padding:22px 18px}
+.diag .side>.side-fig{order:2;position:static;display:block;margin-top:16px;pointer-events:auto}
+.diag .side>.side-fig:empty{display:none}
+.diag .side-fig .facewrap{display:flex;height:auto;padding:16px 14px}
+.diag .side-fig .fm-body,.diag .side-fig .fm-card{flex:none}
+.diag .side-fig .facewrap.is-fold .fm-body{display:none}
+.diag .side-fig .fm-card{height:auto;aspect-ratio:4/5;min-height:0;width:100%}
+.diag .side-fig .fm-tabs button[data-m]{min-height:40px}
+.diag .side-fig .fm-txt{min-height:40px}
+.diag .side-fig .fm-motion{display:none}
+}
+/* 제품 사진 (첫 화면 앰플과 같은 사진에서 만든 것) */
+[data-sian] .capcard .capimg{display:block;width:100%;height:360px;object-fit:cover;border-radius:12px;margin-bottom:6px}
+[data-sian] .step{padding:10px 10px 26px}
+[data-sian] .step>*:not(.howimg){margin-left:12px;margin-right:12px}
+.step .howimg{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:16px}
+[data-sian] .combo{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:10px 10px 22px}
+[data-sian] .combo svg.bottle{width:100%;height:250px;padding:20px 0;box-sizing:border-box;border-radius:8px;background:linear-gradient(#f0ece6,#e0d9cf);filter:none}
+[data-sian] .res svg.bottle{width:auto;height:340px;max-width:150px;justify-self:center;margin-left:18px;filter:drop-shadow(-14px 18px 16px rgba(80,62,45,.25))}
+@media (max-width:860px){[data-sian] .capcard .capimg{height:300px}}
+/* 시안 선택 바 */
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-auth{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav-auth:hover{text-decoration:underline}
+@media (max-width:760px){.nav-auth{display:none}}
+.sian{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(20,20,22,.9);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 24px);font-family:"Noto Sans KR",sans-serif}
+.sian b{color:#9a9aa1;font-size:11px;padding:0 6px 0 8px;white-space:nowrap}
+.sian button{color:#d6d6da;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sian button i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.sian button[aria-pressed="true"]{background:#fff;color:#111}
+.sian button span{display:none}
+.sian button[aria-pressed="true"] span{display:inline}
+[hidden]{display:none!important}
+/* 히어로 제품: 배경 없는 앰플 + 회전 */
+.stage canvas.hero-spin{height:480px;width:auto;max-width:100%;position:relative;z-index:1;filter:drop-shadow(0 24px 28px rgba(0,0,0,.28))}
+.stage .t1{top:20%;left:auto;right:calc(50% + 58px)}.stage .t2{top:36%;right:auto;left:calc(50% + 58px)}
+@media (min-width:621px){.stage .tag{white-space:nowrap}}
+@media (max-width:620px){.stage{padding:52px 0}.stage .t1{top:2%;right:auto;left:0}.stage .t2{top:auto;bottom:2%;left:auto;right:0}}
+[data-sian="3"] .stage canvas.hero-spin{height:320px}
+@media (max-width:620px){.stage canvas.hero-spin{height:360px}}
+</style>
+<!-- Amplitude: 방문·클릭 분석 (웹용 API Key. Secret Key 는 넣지 않는다) -->
+<script src="https://cdn.amplitude.com/script/e5cc9c7c79585f808548c52aba754f3e.js"></script>
+<script>if(window.amplitude){window.amplitude.init('e5cc9c7c79585f808548c52aba754f3e',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 시안: 소프트 미니멀 (웜 그레이지 · 촉촉한 질감 · 알약 버튼) ===== */
+[data-sian="6"]{--bg:#F6F4F1;--surface:#fff;--line:#E1DCD5;--ink:#2F2C28;--muted:#77716A;--accent:#4F4A44;--accent-ink:#fff;--soft:#ECE8E2;
+  --glass:#fff;--glass-line:#4F4A44;--liquid:#E9E4DC;--logo:#2F2C28;--display:"Inter Tight","Noto Sans KR",sans-serif;--body:"Inter Tight","Noto Sans KR",sans-serif;
+  --r:8px;--r-btn:999px;--h1w:600;--h1:clamp(34px,4.6vw,58px);--shadow:none;color-scheme:light}
+[data-sian="6"] .in{width:calc(100% - 40px);max-width:1360px}
+[data-sian="6"] h1,[data-sian="6"] h2,[data-sian="6"] h3{font-weight:600;letter-spacing:-.04em}
+[data-sian="6"] .eyebrow{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px}
+.popbar{position:relative;background:#ECE8E2;color:#2F2C28;border-bottom:1px solid #E1DCD5;padding:10px 48px;text-align:center;font-size:13.5px}
+.popbar[hidden]{display:none}
+.popbar p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+.popbar b{font-size:11px;letter-spacing:.14em;color:#fff;background:#4F4A44;border-radius:99px;padding:3px 10px}
+.popbar .pb-main{font-weight:700}
+.popbar .pb-info,.popbar .pb-perk{color:#5f5a53}
+.popbar em{font-style:normal;font-size:11px;border:1px solid #bdb6ab;border-radius:99px;padding:1px 7px;margin-left:4px}
+.pb-x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;font-size:22px;line-height:1;color:#5f5a53;border-radius:50%;cursor:pointer}
+.pb-x:hover{background:rgba(0,0,0,.07)}
+@media (max-width:620px){.popbar{padding:9px 38px 9px 14px;font-size:12.5px}.popbar .pb-perk{display:none}}
+.topbar{background:#4F4A44;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px}
+[data-sian="6"] .logo img{filter:invert(1);mix-blend-mode:multiply;height:22px}
+[data-sian="6"] .nav{border:0;background:var(--bg);backdrop-filter:none}
+[data-sian="6"] .nav ul{color:var(--ink);font-weight:500}
+[data-sian="6"] .btn{font-weight:500}
+/* 첫 화면: 큰 둥근 판 안에 제품, 아래 왼쪽에 문구 */
+[data-sian="6"] .hero{padding:0 10px 10px}
+[data-sian="6"] .hero .in{position:relative;width:100%;max-width:none;min-height:max(560px,calc(100svh - 120px));border-radius:14px;overflow:hidden;display:block;
+  background:radial-gradient(34% 46% at 66% 42%,#fffdf9 0%,transparent 70%),linear-gradient(160deg,#e6dfd5,#cfc4b6)}
+[data-sian="6"] .stage{position:absolute;right:6%;top:0;bottom:0;width:48%;min-height:0}
+[data-sian="6"] .stage canvas.hero-spin{height:min(80%,600px);transform:rotate(9deg);filter:drop-shadow(-30px 34px 30px rgba(80,62,45,.32))}
+[data-sian="6"] .stage .tag{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:0;font-weight:500}
+[data-sian="6"] .hero .in>div:first-child{position:absolute;left:44px;bottom:44px;z-index:3;max-width:48%}
+[data-sian="6"] .hero h1{margin-bottom:12px}
+[data-sian="6"] .hero h1 em{color:inherit}
+[data-sian="6"] .hero .lead{color:#4F4A44}
+[data-sian="6"] .hero .cta{margin-top:22px}
+[data-sian="6"] .hero .btn{min-height:48px;min-width:170px;font-size:15px}
+[data-sian="6"] .hero .btn.line,[data-sian="6"] .hero .btn.ghost{background:rgba(255,255,255,.65);border-color:transparent}
+[data-sian="6"] .sub-btn .ribbon,[data-sian="6"] .hero .facts,[data-sian="6"] .hero .eyebrow{display:none}
+[data-sian="6"] .strip{border:0}
+[data-sian="6"] .strip div{border:0!important;text-align:center}
+/* 캡슐: 옆으로 넘기는 제품 카드 */
+[data-sian="6"] #capsules .in{max-width:1360px}  /* 다른 섹션과 같은 폭으로 가운데 정렬: 화면을 축소(줌 아웃)해도 같이 작아지고 7번째 카드가 잘리지 않음 */
+[data-sian="6"] .grid7{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+[data-sian="6"] .capcard{flex:0 0 min(300px,76vw);scroll-snap-align:start;background:none;border:0;padding:0;gap:8px}
+[data-sian="6"] .capcard .pill{width:100%;height:360px;border-radius:12px;background:var(--soft)!important;box-shadow:none;overflow:hidden;margin-bottom:6px}
+/* 젤 질감 + 캡슐 */
+[data-sian="6"] .capcard .pill::before{content:"";position:absolute;left:14%;top:30%;width:72%;height:46%;border-radius:58% 42% 55% 45% / 48% 60% 40% 52%;background:var(--c);opacity:.28;box-shadow:inset 10px 14px 24px rgba(255,255,255,.9),inset -10px -14px 22px var(--c)}
+[data-sian="6"] .capcard .pill::after{left:50%;top:50%;width:118px;height:52px;transform:translate(-50%,-50%) rotate(-24deg);border-radius:99px;
+  background:radial-gradient(55% 30% at 38% 24%,rgba(255,255,255,.9),transparent 70%),var(--c);box-shadow:inset 0 -12px 16px rgba(0,0,0,.22),0 22px 22px -10px rgba(60,45,30,.4)}
+[data-sian="6"] .capcard ul{gap:4px}
+[data-sian="6"] .capcard li{border:0;background:var(--soft);font-weight:400}
+/* 캡슐 7종: 사진을 키워 한 화면에 4장씩, 옆으로 넘기는 캐러셀 (좁은 화면은 더 적게) */
+#capsules .in{position:relative}
+.cap-wrap{position:relative;padding:0 58px}
+.cap-wrap .lib-nav{position:absolute;top:var(--navtop,140px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,30,.08);font-size:22px;line-height:1;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+.cap-wrap .cap-prev{left:0}
+.cap-wrap .cap-next{right:0}
+.cap-wrap .lib-nav:hover{background:var(--soft)}
+.cap-wrap .lib-nav:disabled{opacity:.3;cursor:default}
+.cap-wrap .lib-nav:disabled:hover{background:#fff}
+[data-sian="6"] .grid7{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:6px;cursor:grab;overscroll-behavior-x:contain}
+[data-sian="6"] .grid7::-webkit-scrollbar{display:none}
+[data-sian="6"] .grid7.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+[data-sian="6"] .capcard{flex:0 0 calc((100% - 42px) / 4);min-width:0;scroll-snap-align:start}
+[data-sian="6"] .capcard .capimg{height:auto;aspect-ratio:5/6;border-radius:12px;pointer-events:none}
+[data-sian="6"] .capcard h3{font-size:18px}
+[data-sian="6"] .capcard p{font-size:14px;line-height:1.55}
+[data-sian="6"] .capcard li{font-size:12px;padding:3px 10px}
+@media (max-width:1100px){[data-sian="6"] .capcard{flex-basis:calc((100% - 14px) / 2.4)}}
+@media (max-width:620px){[data-sian="6"] .capcard{flex-basis:76%}.cap-wrap{padding:0}.cap-wrap .lib-nav{display:none}}
+/* 캡슐 7종 소개 문구는 한 줄로 (아주 좁은 화면에서만 줄바꿈) */
+#capsules .lead{max-width:none}
+@media (min-width:700px){#capsules .lead{white-space:nowrap}}
+[data-sian="6"] .step{border:0;background:#fff;border-radius:12px;padding:30px 24px}
+[data-sian="6"] .step .ic{color:var(--accent)}
+[data-sian="6"] .mx{--pink:#7a6a58}
+[data-sian="6"] .ig-tabs button[aria-selected="true"],[data-sian="6"] .rv-filters button[aria-pressed="true"],[data-sian="6"] .ig-key{background:#4F4A44;border-color:#4F4A44;color:#fff}
+[data-sian="6"] .final{--ink:#2F2C28;background:linear-gradient(160deg,#e6dfd5,#d3c9bb);margin:0 10px;border-radius:14px}
+[data-sian="6"] .final .logo img{filter:invert(1);mix-blend-mode:multiply;height:auto}
+@media (max-width:860px){
+  [data-sian="6"] .hero .in{min-height:0;display:flex;flex-direction:column}
+  [data-sian="6"] .stage{position:relative;order:-1;right:auto;width:100%;padding:48px 0}
+  [data-sian="6"] .stage canvas.hero-spin{height:360px}
+  [data-sian="6"] .hero .in>div:first-child{position:static;max-width:none;padding:0 22px 30px}
+  [data-sian="6"] .capcard .pill{height:300px}
+  [data-sian="6"] .stage .t1{top:14px;left:14px}[data-sian="6"] .stage .t2{bottom:8px;right:14px}
+}
+</style>
+<style>
+/* ===== 리뷰 라이브러리 : 랜딩 톤(웜 그레이지·부드러운 여백) ===== */
+#reviews .rv-sum,#reviews .rv-filters,#reviews .rv-list,#reviews p.small{display:none}
+[data-sian="6"] #reviews .in{max-width:1360px}  /* 다른 섹션과 같은 폭으로 가운데 정렬 (넓은 화면·화면 축소 시 양옆 여백을 맞춤) */
+.lib-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin:18px 0 22px}
+.lib-chips{display:flex;gap:8px}
+.lib-chips button{min-height:38px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--muted);background:transparent}
+.lib-chips button[aria-pressed="true"]{background:#4F4A44;border-color:#4F4A44;color:#fff}
+.lib-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
+.lib-nav:hover{background:#fff}
+.lib-arrows{display:flex;gap:8px}
+.lib-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;list-style:none;scrollbar-width:none}
+.lib-row::-webkit-scrollbar{display:none}
+.lib-row>li{flex:0 0 min(300px,74vw);scroll-snap-align:start}
+.lib-row>li[hidden]{display:none}
+.lib-card{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft)}
+.lib-card>button.open{position:absolute;inset:0;width:100%;height:100%;padding:0}
+.lib-card video,.lib-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.lib-card video{filter:sepia(.14) saturate(.96)}
+.lib-card>button.open:hover>*{transform:scale(1.035)}
+.lib-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);color:var(--ink);font-size:11.5px;font-weight:500;border-radius:99px;padding:3px 10px;pointer-events:none}
+.lib-cap{display:block;margin:14px 2px 2px;font-size:16px;font-weight:600;letter-spacing:-.03em}
+/* ===== 후기(Reviews) 카드: 한 줄, 4장씩 보이는 캐러셀 ===== */
+.vc-wrap{position:relative;padding:0 58px;margin-top:30px}
+.vc-grid{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.vc-grid::-webkit-scrollbar{display:none}
+.vc-grid.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.vc{flex:0 0 calc((100% - 42px) / 4);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:12px;padding:24px 22px 20px}
+.vc-top{display:flex;justify-content:space-between;align-items:center}
+.vc-stars{color:#4F4A44;letter-spacing:.06em;font-size:15px}
+.vc-stars i{font-style:normal;color:#D6D0C7}
+.vc-who{font-size:12px;color:var(--muted);background:var(--soft);border-radius:99px;padding:3px 10px}
+.vc h3{font-size:17px;line-height:1.35}
+.vc p{font-size:14.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.vc-foot{margin-top:auto;padding-top:10px;display:grid;gap:8px;justify-items:start}
+.vc-meta{font-size:12px;color:var(--muted)}
+.vc-wrap .lib-nav,.cap-wrap .lib-nav{position:absolute;top:var(--navtop,50%);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,30,.08);font-size:22px;line-height:1;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+.vc-wrap .lib-nav:hover{background:var(--soft)}
+.vc-wrap .lib-nav:disabled{opacity:.3;cursor:default}
+.vc-wrap .lib-nav:disabled:hover{background:#fff}
+.vc-wrap .prev{left:0}.vc-wrap .next{right:0}
+@media (max-width:1100px){.vc{flex-basis:calc((100% - 14px) / 2.2)}}
+@media (max-width:620px){.vc-wrap{padding:0}.vc-wrap .lib-nav{display:none}.vc{flex-basis:80%}}
+/* ===== 화면 높이에 맞춘 섹션 크기: 각 섹션이 스크롤 없이 한 화면(상단 메뉴 아래)에 다 보이게 (PC 폭) ===== */
+@media (min-width:861px){
+  main > section[id]{--sp:clamp(22px,5svh,64px);padding-top:var(--sp);padding-bottom:var(--sp)}
+  main > section[id]{min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  #reviews{--lh:clamp(130px,25svh,380px)}
+  #reviews .lib-top{margin:12px 0 16px}
+  #reviews .lib-row>li{flex:0 0 max(210px,calc(var(--lh) * .8))}
+  #reviews .lib-card{aspect-ratio:auto;height:max(var(--lh),150px)}
+  #reviews .lib-cap{margin-top:10px;font-size:15px}
+  #reviews .lib-note{margin-top:2px}
+  #why .wy-scr{height:min(640px,calc(100svh - 68px - 2 * var(--sp) - 44px))}
+  #why .wy-grid{gap:48px}
+  #why .wy-list{gap:8px;margin-bottom:18px}
+  #why .wy-list li{padding:8px 14px;font-size:14.5px;line-height:1.5}
+  #why h2{font-size:clamp(26px,4.2svh,38px);margin-bottom:8px}
+  #why .wy-list li{row-gap:1px;padding:6px 14px}
+  #why .wy-list li span{font-size:13.5px;line-height:1.45}
+  #why .wy-act{margin-top:0}
+  #why .lead{font-size:15px;line-height:1.6;margin-bottom:12px}
+  #how .step .howimg{aspect-ratio:auto;height:clamp(120px,24svh,260px)}
+  .qbox{min-height:min(520px,64svh)}
+  [data-sian] .res svg.bottle{height:min(340px,36svh)}
+  [data-sian="6"] .capcard .capimg{aspect-ratio:auto;height:clamp(150px,30svh,360px)}
+  [data-sian] .combo svg.bottle{height:clamp(140px,24svh,250px)}
+}
+/* ===== FAQ: 제목 위, 질문 아래 · 한 화면에 5개씩 · BEST 3 강조 ===== */
+#faq{scroll-margin-top:68px;padding:36px 0 40px}
+.faq-in{display:block}
+.faq-head{margin-bottom:12px}
+.faq-head .eyebrow{margin-bottom:6px}
+.faq-head h2{margin-bottom:4px;font-size:clamp(26px,3vw,34px)}
+.faq-head .lead{font-size:15px;max-width:none}
+.faq-list{border-top:1px solid var(--line);min-height:calc(5 * 56px)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 8px;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .qt{flex:1;min-width:0}
+.faq-list summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--muted)}
+.faq-list details[open] summary::after{content:"\2212";background:var(--soft)}
+.faq-list summary:hover{color:#000}
+.faq-list summary:focus-visible{outline:2px solid #4F4A44;outline-offset:2px;border-radius:6px}
+.faq-list details p{padding:0 52px 16px 8px;font-size:14.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.faq-list details.best{background:rgba(236,232,226,.6);border-left:3px solid #4F4A44}
+.faq-list details.best summary{padding-left:14px}
+.faq-list details.best p{padding-left:14px}
+.best-tag{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:#fff;background:#4F4A44;border-radius:99px;padding:3px 11px}
+.faq-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.faq-pager button{min-width:34px;height:34px;padding:0 6px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600;color:var(--muted)}
+.faq-pager button[aria-current="page"]{background:#4F4A44;border-color:#4F4A44;color:#fff}
+.faq-pager button:disabled{opacity:.35;cursor:default}
+.faq-pager button:not(:disabled):not([aria-current]):hover{border-color:#4F4A44;color:var(--ink)}
+@media (max-width:620px){#faq{padding:44px 0 52px}.faq-list summary{font-size:15.5px;padding:14px 4px}.faq-list details p{padding:0 8px 18px 6px}.best-tag{font-size:10.5px;padding:2px 8px}}
+.lib-q{margin:6px 2px 10px;font-size:13.5px;line-height:1.6;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+.lib-who{display:block;margin:0 2px 10px;font-size:13px;color:var(--muted)}
+.lib-combo{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:12.5px}
+.lib-combo i{width:9px;height:9px;border-radius:50%;box-shadow:inset 1px 1px 3px rgba(255,255,255,.8)}
+.lib-combo i+i{margin-left:-11px}
+.lib-note{color:var(--muted);font-size:12.5px;margin-top:10px}
+.lib-view{border:0;padding:10px;background:var(--bg);border-radius:14px;margin:auto;max-width:94vw;color:var(--ink)}
+.lib-view::backdrop{background:rgba(47,44,40,.55);backdrop-filter:blur(6px)}
+.lib-view .box{width:min(440px,calc(94vw - 20px));height:min(70vh,640px);border-radius:10px;overflow:hidden;background:var(--soft)}
+.lib-view video,.lib-view img{width:100%;height:100%;object-fit:contain}
+.lib-view .bar{display:flex;justify-content:space-between;padding-top:10px}
+.lib-view .bar button{min-height:38px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+@media (max-width:620px){.lib-arrows{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a>
+    <ul>
+      <li><a href="#how">사용법</a></li>
+      <li><a href="#diagnosis">피부진단</a></li>
+      <li><a href="#capsules">캡슐 7종</a></li>
+      <li><a href="#combos">추천 조합</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독/구독권</a></div>
+  </div>
+</header>
+<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내">
+  <p><b>POP-UP STORE</b><span class="pb-main">맨오맨 팝업스토어 오픈</span><span class="pb-info">00월 00일 – 00일 · 장소 미정 <em>예시</em></span><span class="pb-perk">방문하면 캡슐 샘플 · 현장 피부진단</span></p>
+  <button type="button" class="pb-x" id="popbarX" aria-label="팝업스토어 안내 닫기">&times;</button>
+</div>
+<script>try{if(sessionStorage.getItem('popbar_x')==='1')document.getElementById('popbar').hidden=true;}catch(e){}</script>
+
+<main id="top">
+  <section class="hero">
+    <div class="in">
+      <div>
+        <span class="eyebrow">One-shot capsule ampoule</span>
+        <h1>“고르기 귀찮지?<br><em>내가 해줄게.</em>”</h1>
+        <p class="lead">피부 타입에 맞춘 성분을 매달 집 앞까지,</p>
+        <div class="cta">
+          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 30% 할인</span>구독/구독권</a>
+          <a class="btn ghost skin-btn" href="#diagnosis" data-skin="hero">내 피부타입 알아보기</a>
+        </div>
+        <div class="facts">
+          <div><b>7종</b>성분 캡슐</div>
+          <div><b>21가지</b>조합</div>
+          <div><b>1회</b>개봉 즉시 사용</div>
+        </div>
+      </div>
+      <div class="stage" id="stage" aria-live="polite">
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="제품 특징">
+    <div class="in">
+      <div><b>무향 · 무알코올</b><span>예민한 날에도 부담 없이</span></div>
+      <div><b>투명 성분</b><span>캡슐 색은 껍질에만</span></div>
+      <div><b>일회용 밀봉</b><span>딴 순간이 가장 신선해</span></div>
+      <div><b>pH 5.0~5.8</b><span>피부와 비슷한 약산성</span></div>
+    </div>
+  </section>
+
+  <section class="mx" id="reviews">
+    <div class="in">
+      
+      <span class="eyebrow">Review library <span class="ex">예시</span></span>
+      <h2>귀찮다던 애들이 계속 씀</h2>
+      <div class="lib-top">
+        <div class="lib-chips" role="group" aria-label="후기 필터">
+          <button type="button" data-f="all" aria-pressed="true">전체</button>
+          <button type="button" data-f="buyer" aria-pressed="false">사준 사람</button>
+          <button type="button" data-f="user" aria-pressed="false">쓰는 사람</button>
+        </div>
+        <div class="lib-arrows">
+          <button type="button" class="lib-nav prev" aria-label="이전 후기">‹</button>
+          <button type="button" class="lib-nav next" aria-label="다음 후기">›</button>
+        </div>
+      </div>
+      <ul class="lib-row" id="libRow"></ul>
+      <p class="lib-note">※ 시안용 예시입니다. 영상과 사진은 AI 연출 이미지와 합성한 임시 사진이며 실제 고객 후기가 아닙니다.</p>
+      <dialog class="lib-view" id="libView" aria-label="후기 크게 보기">
+        <div class="box" id="libBox"></div>
+        <div class="bar"><button type="button" data-s="-1">이전</button><button type="button" data-s="0">닫기</button><button type="button" data-s="1">다음</button></div>
+      </dialog>
+      <div class="rv-sum" aria-label="후기 요약 (예시)">
+        <div>평균 <b>4.8</b><span class="rv-stars" role="img" aria-label="별 5개">★★★★★</span></div>
+        <div>후기 <b>1,284개</b></div>
+        <div>재구독률 <b>78%</b></div>
+      </div>
+      <div class="rv-filters" id="rvFilters" role="group" aria-label="후기 필터">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="buyer" aria-pressed="false">사준 사람</button>
+        <button type="button" data-f="user" aria-pressed="false">쓰는 사람</button>
+      </div>
+      <ul class="rv-list" id="rvList"></ul>
+      <p class="small">※ 시안용 예시 후기입니다.</p>
+    </div>
+  </section>
+
+  <section class="mx wy" id="why">
+    <style>
+    .wy-grid{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+    .wy .lead{color:var(--muted);font-size:17px;max-width:480px;margin-bottom:30px}
+    .wy-list{list-style:none;display:grid;gap:10px;max-width:520px;margin-bottom:30px}
+    .wy-list li{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;background:var(--surface);border-radius:14px;padding:16px 18px;opacity:.45;transform:scale(.985);transition:.4s}
+    .wy-list li.on{opacity:1;transform:none;box-shadow:0 8px 24px rgba(60,45,30,.08)}
+    .wy-list i{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);transition:.4s;align-self:center}
+    .wy-list li.on i{background:var(--accent);color:var(--accent-ink)}
+    .wy-list b{font-size:16.5px;font-weight:600}
+    .wy-list span{font-size:14px;color:var(--muted)}
+    .wy-act{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+    .wy-replay{color:var(--muted);font-size:14px;text-decoration:underline}
+    .wy-phone{width:100%;max-width:380px;margin:0 auto;background:var(--ink);border-radius:40px;padding:11px;box-shadow:0 30px 60px rgba(60,45,30,.28)}
+    .wy-scr{background:var(--bg);border-radius:30px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+    .wy-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+    .wy-av{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent)}
+    .wy-hd b{font-size:15px;font-weight:600;display:block;line-height:1.2}.wy-hd small{font-size:11.5px;color:var(--muted)}
+    .wy-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth;scrollbar-width:none}
+    .wy-msgs::-webkit-scrollbar{display:none}
+    .wy-day{align-self:center;font-size:11.5px;color:var(--muted);background:rgba(47,44,40,.06);border-radius:99px;padding:3px 12px;margin:2px 0 6px}
+    .wy-row{display:flex;flex-direction:column;max-width:80%;animation:wypop .28s ease-out}
+    .wy-row.me{align-self:flex-end;align-items:flex-end}.wy-row.you{align-self:flex-start;align-items:flex-start}
+    .wy-nm{font-size:11.5px;color:var(--muted);margin:0 6px 3px}
+    .wy-bub{padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5}
+    .wy-row.me .wy-bub{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:5px}
+    .wy-row.you .wy-bub{background:var(--surface);color:var(--ink);border-bottom-left-radius:5px}
+    .wy-tag{margin:5px 6px 0;font-size:11.5px;color:var(--accent);background:var(--soft);border-radius:99px;padding:2px 10px;font-weight:600}
+    .wy-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:230px;font-size:13.5px;margin-top:6px;color:var(--ink)}
+    .wy-card small{color:var(--muted);font-size:11.5px;display:block;margin-bottom:6px}
+    .wy-card b{display:block;font-size:15.5px;font-weight:600;margin-bottom:2px}
+    .wy-caps{display:flex;gap:6px;margin-top:10px}.wy-caps span{width:20px;height:20px;border-radius:50%}
+    .wy-typing{align-self:flex-start;background:var(--surface);border-radius:18px;border-bottom-left-radius:5px;padding:12px 15px;display:flex;gap:4px}
+    .wy-typing.me{align-self:flex-end;background:var(--accent)}
+    .wy-typing i{width:6px;height:6px;border-radius:50%;background:#bbb4aa;animation:wyb 1s infinite}.wy-typing.me i{background:#d7d0c6}
+    .wy-typing i:nth-child(2){animation-delay:.15s}.wy-typing i:nth-child(3){animation-delay:.3s}
+    .wy-ft{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+    @keyframes wyb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+    @keyframes wypop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (max-width:900px){.wy-grid{grid-template-columns:1fr;gap:40px}.wy-scr{height:600px}}
+    @media (prefers-reduced-motion:reduce){.wy-row{animation:none}.wy-msgs{scroll-behavior:auto}}
+    </style>
+    <div class="in wy-grid">
+      <div>
+        <span class="eyebrow">Why MAN O MAN <span class="ex">예시</span></span>
+        <h2>남친 화장품,<br>이제 네가 안 골라도 돼</h2>
+        <p class="lead">메신저로 대화하듯 읽어 봐. 우리 제품을 왜 써야 하는지, 대화 속에서 하나씩 풀려.</p>
+        <ul class="wy-list" id="wyList">
+          <li data-w="1"><i>01</i><b>고민은 두 알로</b><span>진단하면 7종 중 캡슐 두 개만 골라 줘.</span></li>
+          <li data-w="2"><i>02</i><b>쓰는 순간에 섞기</b><span>한 번 분량 앰플이라 터뜨려 섞으면 끝.</span></li>
+          <li data-w="3"><i>03</i><b>챙기는 건 우리가</b><span>다시 주문하는 일을 구독이 대신해.</span></li>
+          <li data-w="4"><i>04</i><b>성분은 다 열어 둬</b><span>무엇이 들었는지 전 성분을 공개해.</span></li>
+        </ul>
+        <div class="wy-act"><a class="btn" href="#diagnosis">남친 피부 진단하기</a><button type="button" class="wy-replay" id="wyReplay">처음부터 다시 보기</button></div>
+        <p class="small">※ 대화는 예시예요.</p>
+      </div>
+      <div class="wy-phone" id="wyPhone"><div class="wy-scr">
+        <div class="wy-hd"><div class="wy-av">남친</div><div><b>내 남친</b><small>방금 전</small></div></div>
+        <div class="wy-msgs" id="wyMsgs" aria-live="off"></div>
+        <div class="wy-ft"><span>메시지 입력…</span><span>전송</span></div>
+      </div></div>
+    </div>
+    <script>
+    (function(){
+      var C=["#f2d43a","#2fa84f","#3a9be8","#f0803a","#1fb3ad","#e8508f","#8a4fd8"];
+      var S=[
+        {d:"오늘 오후 9:12"},
+        {w:"me",t:"야 이번에 스킨케어 새로 사줄까?"},
+        {w:"you",t:"또 뭘 사ㅋㅋ 나 그냥 비누로 씻는데"},
+        {w:"me",t:"면도하고 나면 따갑다며"},
+        {w:"you",t:"그건 그렇긴 한데 종류가 너무 많아서 뭐가 뭔지 모르겠어"},
+        {w:"me",t:"그래서 이건 질문 6개만 답하면 돼. 지금 피부에 맞는 걸 골라 줘",card:true},
+        {w:"you",t:"캡슐 두 개만? 그걸로 충분해?"},
+        {w:"me",t:"응 고민 두 개만 잡아 주는 거야. 7종 중에서 두 개만 담아서 와",why:1},
+        {w:"you",t:"근데 병 여러 개 순서대로 바르는 건 귀찮은데"},
+        {w:"me",t:"한 번 쓸 분량이라 캡슐 꾹 눌러서 터뜨리고 흔들면 끝이야. 쓰기 직전에 섞이는 거라 딴 자리에서 바로 써도 돼",why:2},
+        {w:"you",t:"그럼 다 쓰면 또 사야 하잖아"},
+        {w:"me",t:"그건 내가 안 해도 돼. 구독하면 매달 집 앞으로 오거든",why:3},
+        {w:"you",t:"성분은? 막 이상한 거 들어 있는 거 아니지"},
+        {w:"me",t:"전 성분 다 공개해 놨어. 무향 무알코올이고 (진짜 숨길 게 없대)",why:4},
+        {w:"you",t:"그럼 해볼까ㅋㅋ"},
+        {w:"me",t:"고르기 귀찮지? 내가 해줄게."}
+      ];
+      var box=document.getElementById('wyMsgs'),lis=[].slice.call(document.querySelectorAll('#wyList li'));
+      var run=0,started=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+      function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+      function bottom(){box.scrollTop=box.scrollHeight}
+      function add(m){
+        if(m.d){var e=document.createElement('div');e.className='wy-day';e.textContent=m.d;box.appendChild(e);return}
+        var r=document.createElement('div');r.className='wy-row '+m.w;
+        r.innerHTML=(m.w==='me'?'':'<span class="wy-nm">남친</span>')+'<div class="wy-bub">'+m.t+'</div>';
+        if(m.card){var c=document.createElement('div');c.className='wy-card';
+          c.innerHTML='<small>30초 피부 진단</small><b>진정 + 수분</b><span style="color:var(--muted)">면도 후 예민한 피부에 맞춘 조합</span><div class="wy-caps"><span style="background:'+C[1]+'"></span><span style="background:'+C[2]+'"></span></div>';r.appendChild(c)}
+        if(m.why){var t=document.createElement('span');t.className='wy-tag';t.textContent='이유 '+m.why;r.appendChild(t);
+          lis.forEach(function(li){li.classList.toggle('on',+li.dataset.w<=m.why)})}
+        box.appendChild(r);bottom();
+      }
+      async function play(){
+        var id=++run;box.innerHTML='';lis.forEach(function(l){l.classList.remove('on')});
+        for(var i=0;i<S.length;i++){
+          var m=S[i];if(id!==run)return;
+          if(!m.d&&!reduce){
+            var t=document.createElement('div');t.className='wy-typing'+(m.w==='me'?' me':'');t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);bottom();
+            await sleep(Math.min(1300,500+m.t.length*14));
+            t.remove();if(id!==run)return;
+          }
+          add(m);
+          if(!reduce)await sleep(m.d?200:350);
+        }
+      }
+      document.getElementById('wyReplay').onclick=play;
+      var ph=document.getElementById('wyPhone');
+      function go(){if(started)return;started=true;window.removeEventListener('scroll',chk);play()}
+      function chk(){var r=ph.getBoundingClientRect(),h=window.innerHeight;if(r.top<h*.65&&r.bottom>h*.35)go()}
+      if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)go()},{threshold:.35}).observe(ph)}
+      window.addEventListener('scroll',chk,{passive:true});chk();
+    })();
+    </script>
+  </section>
+
+  <section id="how">
+    <div class="in">
+      <span class="eyebrow">How to use</span>
+      <h2>따는 데 10초, 바르는 데 10초</h2>
+      <div class="steps">
+        <div class="step">
+          <img class="howimg" src="img/how1.jpg" alt="캡슐이 터지는 모습" width="640" height="480" loading="lazy">
+          <small>STEP 1</small><h3>눌러서 터뜨리기</h3><p>병 위쪽 캡슐 두 개를 손가락으로 꾹 눌러.</p>
+        </div>
+        <div class="step">
+          <img class="howimg" src="img/how2.jpg" alt="앰플을 흔드는 모습" width="640" height="480" loading="lazy">
+          <small>STEP 2</small><h3>흔들어 섞기</h3><p>성분이 베이스 세럼과 섞이게 몇 번 흔들어.</p>
+        </div>
+        <div class="step">
+          <img class="howimg" src="img/how3.jpg" alt="앰플 목 부분을 딴 모습" width="640" height="480" loading="lazy">
+          <small>STEP 3</small><h3>비틀어 따기</h3><p>목 부분을 비틀어 뚜껑을 따.</p>
+        </div>
+        <div class="step">
+          <img class="howimg" src="img/how4.jpg" alt="얼굴과 앰플" width="640" height="480" loading="lazy">
+          <small>STEP 4</small><h3>덜어서 바르기</h3><p>손바닥에 덜어 얼굴과 목까지 펴 발라.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diag" id="diagnosis">
+    <div class="in">
+      <div class="side">
+        <span class="eyebrow">30-sec skin check</span>
+        <h2>뭘 골라야 할지 모르겠으면 물어볼게</h2>
+        <p class="lead">질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 줄게.</p>
+        <ul>
+          <li>면도, 번들거림, 당김, 톤, 탄력, 예민함</li>
+          <li>계절 바뀌면 다시 해 봐. 답도 바뀌거든</li>
+          <li>결과는 바로 화면에 나와</li>
+        </ul>
+        <div class="side-fig" id="sidefig"></div>
+      </div>
+      <div class="qbox" id="qbox" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="capsules">
+    <div class="in">
+      <span class="eyebrow">Capsule line-up</span>
+      <h2>캡슐 7종, 고민별로 골라 담아</h2>
+      <p class="lead">캡슐 색만 보면 무슨 성분인지 알 수 있어. 두 개를 골라 한 병에 담으면 그날의 앰플이 돼.</p>
+      <p class="cap-note" id="capNote" hidden aria-live="polite"><span></span> <button type="button" id="capReset">원래 순서로</button></p>
+      <div class="cap-wrap" id="capWrap">
+        <button type="button" class="lib-nav cap-prev" aria-label="이전 캡슐">‹</button>
+        <div class="grid7" id="capgrid"></div>
+        <button type="button" class="lib-nav cap-next" aria-label="다음 캡슐">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="combos">
+    <div class="in">
+      <span class="eyebrow">Best pairs</span>
+      <h2>처음이면 이 조합부터</h2>
+      <p class="lead">잘 어울리는 캡슐끼리 묶었어. 고민이 겹치면 이 중에서 골라.</p>
+      <div class="combos" id="combolist"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== 제조 과정 (예시: 공개 전 실제 인증서·공정으로 교체) ===== -->
+  <section class="mx" id="made">
+    <div class="in">
+      <span class="eyebrow">HOW IT'S MADE<span class="ex">예시</span></span>
+      <h2>주문 받고 만들어. 창고에 안 묵혀</h2>
+      <p class="lead">진단부터 문 앞까지 7일. 병에 제조일 찍어서 보내.</p>
+      <ol class="md-steps">
+        <li><small>STEP 1</small><h3>30초 진단</h3><p>피부·계절·면도 습관</p></li>
+        <li><small>STEP 2</small><h3>포뮬러 배합</h3><p>13가지 중 하나로</p></li>
+        <li><small>STEP 3</small><h3>품질 검사</h3><p>배치마다 미생물 검사</p></li>
+        <li><small>STEP 4</small><h3>7일 안에 발송</h3><p>제조일 라벨 부착</p></li>
+      </ol>
+      <ul class="mx-pills" aria-label="제조 정보 (예시)">
+        <li>CGMP 인증 공장 제조</li><li>제조일자 표기</li><li>소량 생산</li>
+      </ul>
+      <p class="small">※ 인증·검사·배송 기간은 시안용 예시예요.</p>
+    </div>
+  </section>
+
+  <section class="mx" id="voices">
+    <div class="in">
+      <span class="eyebrow">Reviews <span class="ex">예시</span></span>
+      <h2>써 본 사람들 이야기</h2>
+      <p class="lead">직접 쓰는 사람, 그리고 선물해 준 사람들의 후기야.</p>
+      <div class="vc-wrap" id="vcWrap">
+        <button type="button" class="lib-nav prev" aria-label="이전 후기">‹</button>
+      <ul class="vc-grid" id="vcGrid">
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>아침이 편해졌어요</h3>
+          <p>스킨 로션을 따로 바르는 게 귀찮았는데, 캡슐 두 개 누르고 흔들면 끝이라 아침이 빨라졌어요. 면도하고 바를 때도 편안한 느낌이에요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#3B9BE8"></i>진정 + 수분</span><span class="vc-meta">남성 · 30대 초반 · 구독 6개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>남자친구가 먼저 챙겨요</h3>
+          <p>고르기 귀찮다던 사람이 요즘은 캡슐 터뜨리는 재미에 먼저 바르더라고요. 매달 택배 오는 것도 은근히 기다린대요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#F2D43A"></i><i style="background:#3B9BE8"></i>브라이트닝 + 수분</span><span class="vc-meta">여성 · 20대 후반 · 선물 구독 4개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 4개">★★★★<i>★</i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>끈적임이 없어요</h3>
+          <p>오후엔 번들거리는 편인데, 바르고 나서 끈적이지 않아서 여름에도 부담이 없었어요. 향이 없는 것도 마음에 들어요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#1FB3AD"></i><i style="background:#3B9BE8"></i>피지·모공 + 수분</span><span class="vc-meta">남성 · 20대 후반 · 구독 3개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>성분표부터 확인하는 사람에게</h3>
+          <p>제 스킨을 몰래 쓰던 사람이라 성분표부터 확인하고 샀어요. 무향에 무알코올이라 안심하고 계속 보내고 있어요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#F0813A"></i>진정 + 장벽·영양</span><span class="vc-meta">여성 · 30대 초반 · 선물 구독 7개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>아버지께 보냈어요</h3>
+          <p>화장품 쓰는 걸 쑥스러워하셨는데, 캡슐만 누르면 된다니까 편하게 쓰세요. 매달 오는 게 안부를 전하는 느낌이라 좋아요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#3B9BE8"></i><i style="background:#E8508F"></i>수분 + 탄력</span><span class="vc-meta">남성 · 40대 초반 · 선물 구독 5개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 4개">★★★★<i>★</i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>겨울이라 진단을 다시 했어요</h3>
+          <p>날이 추워지니 건조하게 당겨서 진단을 다시 했더니 조합이 바뀌었어요. 계절 따라 새로 고를 수 있어서 좋아요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#3B9BE8"></i><i style="background:#F0813A"></i>수분 + 장벽·영양</span><span class="vc-meta">남성 · 40대 초반 · 구독 9개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>병이 예뻐서 두고 싶어요</h3>
+          <p>욕실 선반에 올려놓으면 깔끔해 보여요. 캡슐이 톡 터지는 게 재밌어서 매일 아침이 조금 기대돼요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#F2D43A"></i><i style="background:#2EA84F"></i>브라이트닝 + 진정</span><span class="vc-meta">남성 · 20대 중반 · 구독 2개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>기념일 선물로 했어요</h3>
+          <p>메시지 카드까지 같이 보낼 수 있어서 선물하기 좋았어요. 받는 사람이 링크로 열어서 캡슐을 직접 골랐다고 해요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#3B9BE8"></i>진정 + 수분</span><span class="vc-meta">여성 · 20대 중반 · 선물 구독 2개월 · 예시</span></div>
+        </li>
+      </ul>
+        <button type="button" class="lib-nav next" aria-label="다음 후기">›</button>
+      </div>
+      <p class="small">※ 시안용 예시 후기입니다. 실제 고객 후기가 아니며, 공개 전 실제 후기로 교체됩니다.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="in faq-in">
+      <div class="faq-head">
+        <span class="eyebrow">FAQ · BEST 3</span>
+        <h2>자주 묻는 질문</h2>
+        <p class="lead">가장 많이 궁금해하는 세 가지를 맨 위에 모았어요.</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <details class="best"><summary><span class="best-tag">BEST 1</span><span class="qt">맨오맨은 어떤 서비스예요?</span></summary><p>맨오맨은 피부 진단으로 내 피부 타입을 정하고, 그 타입에 맞는 성분을 앰플에 담아 매달 보내 주는 남성 스킨케어 구독 서비스예요. 앰플 1개는 5ml이고 판테놀 5%, 세라마이드 NP, 히알루론산 2종이 들어 있어요. 한 달 19,900원에 무료배송이며, 첫 구독은 30% 할인돼요.</p></details>
+        <details class="best"><summary><span class="best-tag">BEST 2</span><span class="qt">구독은 해지할 수 있나요? 위약금이 있나요?</span></summary><p>구독은 위약금 없이 해지할 수 있어요. 해지 경로는 출시할 때 안내해 드리고, 재결제 전에 다음 달 구성이 어떻게 바뀌는지 먼저 알려 드려요. 맨오맨은 월 19,900원 구독이고 첫 구독은 30% 할인돼요.</p></details>
+        <details class="best"><summary><span class="best-tag">BEST 3</span><span class="qt">바른 뒤 붉어지거나 따가우면 어떻게 해요?</span></summary><p>바른 뒤 붉어짐이나 따가움이 나타나면 사용을 멈추고 물로 씻어 내세요. 증상이 계속되면 피부과 전문의와 상담하시고, 카카오톡 채널 @맨오맨으로 알려 주세요. 맨오맨은 진단으로 정한 피부 타입에 맞춰 성분을 구성하며, 앰플 1개는 5ml예요.</p></details>
+        <details><summary><span class="qt">캡슐은 어떻게 골라요? 아무거나 두 개 골라도 되나요?</span></summary><p>피부 진단 질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 드려요. 진단 없이 직접 골라도 되는데, 같이 쓰면 잘 맞지 않는 조합은 진단이 알아서 피해서 추천해요.</p></details>
+        <details><summary><span class="qt">캡슐 앰플은 어떻게 쓰나요?</span></summary><p>병 위쪽 캡슐 두 개를 눌러 터뜨리고, 흔들어 섞은 다음, 목 부분을 비틀어 따서 손바닥에 덜어 얼굴과 목에 펴 발라요. 터뜨린 다음엔 바로 쓰는 일회용이라 매번 새 앰플로 쓰는 거예요.</p></details>
+        <details><summary><span class="qt">피부 진단 결과는 병원 진단 같은 건가요?</span></summary><p>아니에요. 제품을 고를 때 참고하라고 만든 거라 의학적 진단은 아니에요. 질환이 의심되는 증상이 있으면 피부과 전문의와 먼저 상담해 주세요.</p></details>
+        <details><summary><span class="qt">가격은 얼마예요?</span></summary><p>나를 위한 구독은 월 19,900원이에요. 개월 수를 길게 선결제하면 3개월 5%, 6개월 10%, 12개월 15% 할인돼요. 가격과 할인은 출시 전에 바뀔 수 있어요.</p></details>
+        <details><summary><span class="qt">구독은 언제 결제하고 언제 오나요?</span></summary><p>1·3·6·12개월 중에 고르면 그 기간치를 한 번에 결제하고, 매월 1회 집으로 보내 드려요. 정확한 배송 일정은 출시할 때 안내해 드릴게요.</p></details>
+        <details><summary><span class="qt">구독권 선물은 어떻게 하나요?</span></summary><p>구독/구독권에서 선물 탭을 열어 1·3·6·12개월권 중에 고르면 돼요. 받는 분 이름과 번호를 적고, 직접 쓰거나 상황별 추천 메시지를 골라 카드를 만들어요. 결제가 끝나면 문자, 카카오톡, 이메일, 링크로 바로 전할 수 있어요.</p></details>
+        <details><summary><span class="qt">선물 받은 사람은 뭘 해야 하나요?</span></summary><p>결제는 필요 없어요. 링크를 열어서 피부 진단을 하고, 배송지만 적으면 받을 수 있어요. 보내는 사람이 주소를 몰라도 되니까 깜짝 선물하기 좋아요.</p></details>
+      </div>
+      <nav class="faq-pager" id="faqPager" aria-label="FAQ 페이지"></nav>
+    </div>
+    <script>
+    /* FAQ: 질문 5개씩 보여 주고, 하나만 펼쳐지게 */
+    (function(){
+      var list = document.getElementById('faqList'), pager = document.getElementById('faqPager'); if (!list || !pager) return;
+      var items = Array.prototype.slice.call(list.querySelectorAll('details')), PER = 5, pages = Math.ceil(items.length / PER), page = 1;
+      function render(){
+        items.forEach(function (d, i) { var on = Math.floor(i / PER) + 1 === page; d.hidden = !on; if (!on) d.open = false; });
+        pager.textContent = '';
+        function btn(label, aria, fn, disabled, cur){
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-label', aria);
+          if (cur) b.setAttribute('aria-current', 'page'); b.disabled = !!disabled; b.onclick = fn; pager.appendChild(b); return b;
+        }
+        btn('\u2039', '이전 페이지', function () { page--; render(); }, page === 1);
+        for (var n = 1; n <= pages; n++) (function (n) { btn(String(n), n + '쪽', function () { page = n; render(); }, false, n === page); })(n);
+        btn('\u203A', '다음 페이지', function () { page++; render(); }, page === pages);
+      }
+      list.addEventListener('toggle', function (e) {
+        if (e.target.open) items.forEach(function (d) { if (d !== e.target) d.open = false; });
+      }, true);
+      render();
+    })();
+    </script>
+  </section>
+
+  <!-- ===== 사용자 후기 (예시: 공개 전 실제 후기로 교체) ===== -->
+  
+</main>
+
+<footer>
+  <div class="in">
+    <span class="logo"><img src="logo-wordmark.png" alt="MAN O MAN"></span>
+    <span>디자인 시안용 샘플 페이지입니다. 성분과 문구는 예시예요.</span>
+  </div>
+</footer>
+
+<nav class="sian" id="sian" aria-label="디자인 시안 선택"><b>시안</b></nav>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ----- 캡슐 7종 (색: 성분별 캡슐 컬러 가이드 기준) -----
+const CAPS = {
+  bright: { name:"브라이트닝", short:"톤 케어", color:"#f2d43a", ing:["아스코빌글루코사이드","알파-비사보롤"], desc:"칙칙하고 피곤해 보이는 톤을 맑게 정돈해." },
+  calm:   { name:"진정", short:"진정", color:"#2fa84f", ing:["병풀추출물","마데카소사이드","어성초추출물","알로에베라","알란토인","베타글루칸"], desc:"면도나 운동 뒤 달아오른 피부를 빠르게 가라앉혀." },
+  hydra:  { name:"수분", short:"수분", color:"#3a9be8", ing:["히알루론산","트레할로스","베타인","소듐PCA"], desc:"세안 직후 당기는 피부에 수분을 꽉 채워." },
+  barrier:{ name:"장벽·영양", short:"장벽", color:"#f0803a", ing:["세라마이드 NP","스쿠알란","콜레스테롤"], desc:"쉽게 뒤집어지는 피부의 보호막을 탄탄하게." },
+  sebum:  { name:"피지·모공", short:"피지 케어", color:"#1fb3ad", ing:["징크 PCA","녹차추출물"], desc:"오후만 되면 번들거리는 T존을 산뜻하게." },
+  firm:   { name:"탄력", short:"탄력", color:"#e8508f", ing:["아데노신","펩타이드 복합물"], desc:"푸석하고 처져 보이는 피부에 탄력을 더해." },
+  multi:  { name:"멀티", short:"멀티 케어", color:"#8a4fd8", ing:["판테놀"], desc:"보습과 진정을 함께 받쳐 주는 기본 캡슐." }
+};
+const ORDER = ["bright","calm","hydra","barrier","sebum","firm","multi"];
+
+// ----- 앰플 병 (첫 화면 제품 사진에서 캡슐 색만 바꾼 것) -----
+function bottle(c1, c2, label){
+  const key = c => Object.keys(CAPS).find(k => CAPS[k].color === c);
+  return `<svg class="bottle" viewBox="0 0 352 1308" role="img" aria-label="${label||"캡슐 앰플"}">
+    <image href="img/top_${key(c1)}.webp" width="352" height="368"/>
+    <image href="img/bot_${key(c2)}.webp" y="367.5" width="352" height="940.5"/>
+    <image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/>
+  </svg>`;
+}
+
+// ----- 히어로: 회전하는 앰플 + 캡슐 태그 -----
+$("stage").insertAdjacentHTML("beforeend", '<canvas class="hero-spin" width="352" height="1308" role="img" aria-label="브라이트닝·수분 캡슐이 든 MAN O MAN 앰플"></canvas>');
+(function(){
+  // 병 몸통(글자 없는 사진)은 고정하고, 글자와 성형선을 원통 표면을 따라 돌린다
+  const cv = document.querySelector(".hero-spin"), g = cv.getContext("2d");
+  const body = new Image(), label = new Image();
+  const AXIS = 175.4, R = 156, LX = 144, LY = 671.5, LW = 74, LH = 562;
+  const HOLD = 2200, TURN = 5200, mid = LX + LW/2 - AXIS;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function drawLabel(t, back){
+    const half = LW/2/R;
+    for (let x = -R; x < R; x += 2){
+      const p0 = Math.asin(x/R), p1 = Math.asin(Math.min(1,(x+2)/R));
+      const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+      const u0 = wrap((back ? Math.PI - p0 : p0) - t), u1 = wrap((back ? Math.PI - p1 : p1) - t);
+      const lo = Math.min(u0,u1), hi = Math.max(u0,u1);
+      if (hi - lo > 1 || hi <= -half || lo >= half) continue;
+      const c0 = Math.max(lo,-half), c1 = Math.min(hi,half);
+      const dx = x + 2*(back ? (hi-c1) : (c0-lo))/(hi-lo), dw = 2*(c1-c0)/(hi-lo);
+      g.globalAlpha = (back ? .16 : .95) * (.25 + .75*Math.cos((p0+p1)/2));
+      g.drawImage(label, (c0+half)*R, 0, Math.max(.5,(c1-c0)*R), LH, AXIS+dx, LY, dw+.35, LH);
+    }
+    g.globalAlpha = 1;
+  }
+  function seam(a){
+    if (Math.cos(a) <= 0) return;
+    const x = AXIS + Math.sin(a)*(R-3);
+    g.globalAlpha = .5 * Math.cos(a);
+    g.fillStyle = "#fff"; g.fillRect(x, 690, 2, 560);
+    g.globalAlpha *= .8;
+    g.fillStyle = "#8d949c"; g.fillRect(x+2, 690, 1.5, 560);
+    g.globalAlpha = 1;
+  }
+  function draw(t){
+    g.clearRect(0,0,cv.width,cv.height);
+    g.drawImage(body,0,0);
+    const base = mid/R;           // 처음 사진과 같은 위치
+    // 뒷면은 반대 방향으로 움직여 보여서 그리지 않는다
+    seam(t + Math.PI/2); seam(t - Math.PI/2);
+    drawLabel(t + base, false);             // 앞쪽 로고
+    drawLabel(t + base + Math.PI, false);   // 반대편 로고
+  }
+  let start = null;
+  function loop(now){
+    if (start === null) start = now;
+    const m = (now - start) % (HOLD + TURN);
+    const k = m < HOLD ? 0 : (m - HOLD)/TURN;
+    draw((k - Math.sin(2*Math.PI*k)/(2*Math.PI)*.6) * 2*Math.PI);
+    requestAnimationFrame(loop);
+  }
+  window.__spinDraw = draw;
+  Promise.all([[body,"ampoule-body.webp?v=2"],[label,"ampoule-label.webp?v=2"]].map(([im,src]) =>
+    new Promise(ok => { im.onload = ok; im.src = src; })
+  )).then(() => still ? draw(0) : requestAnimationFrame(loop));
+})();
+
+// ----- 캡슐 카드 -----
+// mine: 진단 결과 캡슐 2개(있으면 맨 앞으로, "내 추천" 표시)
+function renderCaps(mine){
+  const order = mine ? [...mine, ...ORDER.filter(k=>!mine.includes(k))] : ORDER;
+  const g = $("capgrid");
+  g.innerHTML = order.map(k=>{ const c = CAPS[k], i = mine ? mine.indexOf(k) : -1; return `
+  <article class="capcard${i>=0?" mine":""}">
+    ${i>=0?`<span class="mine-badge">내 추천 ${i+1}</span>`:""}
+    <img class="capimg" src="img/cap_${k}.jpg" alt="${c.name} 캡슐" width="600" height="720" loading="lazy">
+    <h3>${c.name}</h3>
+    <p>${c.desc}</p>
+    <ul>${c.ing.map(x=>`<li>${x}</li>`).join("")}</ul>
+  </article>`; }).join("");
+  g.scrollLeft = 0;
+  const note = $("capNote");
+  if(note){
+    note.hidden = !mine;
+    if(mine) note.querySelector("span").textContent = `진단 결과에 맞춰 ${CAPS[mine[0]].name}, ${CAPS[mine[1]].name} 캡슐을 맨 앞으로 옮겼어.`;
+  }
+}
+renderCaps();
+$("capReset").onclick = ()=> renderCaps();
+// 이전에 진단한 결과가 저장돼 있으면(mom_diag) 처음부터 그 순서로 보여줌 (읽기만 함)
+try{ const d = JSON.parse(localStorage.getItem("mom_diag")); if(d && d.caps && d.caps.length===2 && CAPS[d.caps[0]] && CAPS[d.caps[1]]) renderCaps(d.caps); }catch(e){}
+
+// ----- 추천 조합 -----
+const BEST = [
+  ["calm","hydra","가장 순한 데일리","면도 후 매일 써도 편해"],
+  ["bright","calm","순한 톤 케어","칙칙한데 예민할 때"],
+  ["calm","barrier","예민한 날 SOS","쉽게 뒤집어질 때"],
+  ["hydra","barrier","겨울 보습","건조하고 당길 때"],
+  ["hydra","firm","탄력 베이스","피곤해 보이는 아침"]
+];
+$("combolist").innerHTML = BEST.map(([a,b,t,s])=>`
+  <div class="combo">${bottle(CAPS[a].color,CAPS[b].color,CAPS[a].name+"·"+CAPS[b].name+" 조합")}
+  <div><b>${CAPS[a].name} + ${CAPS[b].name}</b><span>${t} · ${s}</span></div></div>`).join("");
+
+// ----- 피부진단 (랜딩 안에서 진행) -----
+const QS = [
+  { key:"calm",    q:"면도하고 나면 피부 어때?",            o:["별 느낌 없어","좀 따끔하고 붉어져","따갑고 붉고 뾰루지까지 올라와"] },
+  { key:"sebum",   q:"오후 3시, 거울 보면?",                 o:["아침이랑 그대로야","T존만 좀 번들거려","얼굴 전체가 번들거리고 모공이 보여"] },
+  { key:"hydra",   q:"세안하고 아무것도 안 바르면?",         o:["괜찮아","좀 당겨","바로 당기고 각질이 일어나"] },
+  { key:"bright",  q:"요즘 피부 톤은?",                      o:["맑은 편이야","좀 칙칙하고 피곤해 보여","얼룩덜룩하고 많이 칙칙해"] },
+  { key:"firm",    q:"아침에 베개 자국은?",                  o:["금방 없어져","좀 오래 가","잘 안 없어지고 눈가도 처져 보여"] },
+  { key:"barrier", q:"새 제품 처음 바르면?",                 o:["아무렇지 않아","가끔 뒤집어져","자주 따갑고 뒤집어져"] }
+];
+const TIE = ["calm","barrier","hydra","sebum","bright","firm"]; // 동점이면 순한 쪽 먼저
+const PAIR_NOTE = {
+  "bright+calm":"톤 케어와 진정이 서로 받쳐 주는, 가장 순한 톤 케어 조합이야.",
+  "bright+hydra":"톤을 정돈하면서 수분도 같이 채워 줘.",
+  "barrier+bright":"보호막을 지키면서 톤 케어까지 챙기는 조합이야.",
+  "bright+sebum":"번들거림은 잡고 톤은 맑게. 기능이 안 겹쳐서 깔끔해.",
+  "calm+hydra":"제일 순하고 안전한 조합. 면도 후 매일 써도 편해.",
+  "barrier+calm":"예민해서 쉽게 뒤집어지는 피부에 딱 맞아.",
+  "calm+sebum":"피지 관리하면서 붉은 기도 함께 가라앉혀.",
+  "calm+firm":"진정하면서 탄력까지, 무난하게 잘 어울려.",
+  "barrier+hydra":"수분은 채우고 유분막으로 잠가 주는 균형 조합이야.",
+  "hydra+sebum":"오일프리에 가까워서 가볍고 산뜻해.",
+  "firm+hydra":"수분이 탄탄해야 탄력도 살아. 기본기 조합이야.",
+  "barrier+sebum":"유분은 가볍게, 보호막은 탄탄하게 맞췄어.",
+  "barrier+firm":"보호막과 탄력을 같이 챙기는 조합이야.",
+  "firm+sebum":"번들거림은 덜고 탄력은 더해 줘."
+};
+const ans = {}; let qi = -1;
+
+function renderQ(){
+  const box = $("qbox"); $("sidefig").innerHTML = "";
+  if(qi < 0){
+    box.innerHTML = `<div class="qstart">
+      <span class="eyebrow">질문 6개 · 약 30초</span>
+      <h3>지금 피부에 맞는 캡슐 2개</h3>
+      <div class="chips">${ORDER.slice(0,6).map(k=>`<span>${CAPS[k].name}</span>`).join("")}</div>
+      <button class="btn" type="button" id="qgo">진단 시작</button></div>`;
+    $("qgo").onclick = ()=>{ qi = 0; renderQ(); };
+    return;
+  }
+  const q = QS[qi];
+  box.innerHTML = `<div class="qtop"><span>${qi+1} / ${QS.length}</span><span>${CAPS[q.key].name}</span></div>
+    <div class="qbar"><i style="width:${(qi+1)/QS.length*100}%"></i></div>
+    <h3 id="qh">${q.q}</h3>
+    <div class="opts" role="group" aria-labelledby="qh">${q.o.map((t,v)=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${ans[q.key]===v}"><span class="dot"></span>${t}</button>`).join("")}</div>
+    <div class="qnav"><button class="btn line" type="button" id="qprev">${qi===0?"처음으로":"이전"}</button></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick = ()=>{
+    ans[q.key] = Number(b.dataset.v);
+    box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    setTimeout(()=>{ if(qi < QS.length-1){ qi++; renderQ(); } else showRes(); }, 220);
+  });
+  $("qprev").onclick = ()=>{ qi--; renderQ(); };
+}
+
+function pick(){
+  const ranked = TIE.filter(k=>ans[k]>0).sort((a,b)=>ans[b]-ans[a] || TIE.indexOf(a)-TIE.indexOf(b));
+  let a = ranked[0] || "hydra", b = ranked[1] || "multi";
+  if([a,b].sort().join("+")==="bright+firm") b = ranked[2] || "multi"; // pH 궁합 확인이 필요한 조합은 피함
+  return [a,b];
+}
+
+const FM_HEAD = "head.webp";   // 머리 부분만 오려 낸 투명 배경 이미지(원본 1408×768 좌표의 x 440, y 30, 540×720 위치)
+const FM_VB = { x:255, y:20, w:900, h:740 };           // 마네킹 사진(1408×768) 중 머리 쪽을 잘라 보여 줌
+const E = (cx, cy, rx, ry, rot=0) => ({ p: { cx, cy, rx, ry, rot } });
+// 부위 모양(타원, 해부학 위치 기준). 이 안쪽에 점을 찍고 마스크로 머리 안쪽에만 보임
+const Z = {
+  forehead: E(705, 205, 185, 72),
+  nose:     E(705, 385, 48, 112),
+  chin:     E(705, 592, 96, 48),
+  cheekL:   E(598, 462, 92, 84),  cheekR: E(812, 462, 92, 84),
+  eyeL:     E(612, 372, 74, 28),  eyeR:   E(798, 372, 74, 28),
+  cornerL:  E(548, 350, 36, 50),  cornerR:E(862, 350, 36, 50),
+  smileL:   E(656, 492, 22, 66, -12), smileR: E(754, 492, 22, 66, 12),
+  lip:      E(705, 470, 74, 28),
+  jawL:     E(594, 552, 40, 118, -37), jawR: E(816, 552, 40, 118, 37),
+  neck:     E(705, 690, 150, 64),
+  face:     E(705, 430, 210, 232)
+};
+// 캡슐별 효과 부위 (zones: 색을 입힐 곳, strong: 더 진하게, pts: 왼쪽/오른쪽 라벨이 가리킬 점)
+const CAP_ZONES = {
+  bright: { zones:["forehead","cheekL","cheekR","eyeL","eyeR"], where:"이마 · 볼 · 눈 밑", what:"칙칙하고 피곤해 보이는 톤", pts:{l:[596,446], r:[814,446]} },
+  calm:   { zones:["jawL","jawR","chin","lip","neck"], where:"턱선 · 인중 · 목", what:"면도나 운동 뒤 달아오른 곳", pts:{l:[600,556], r:[810,556]} },
+  hydra:  { zones:["face"], strong:["cheekL","cheekR","forehead"], where:"볼 · 이마 (얼굴 전체)", what:"세안 뒤 당기는 곳", pts:{l:[598,470], r:[812,470]} },
+  barrier:{ zones:["cheekL","cheekR","nose"], where:"볼 · 코 주변", what:"쉽게 붉어지고 뒤집어지는 곳", pts:{l:[598,440], r:[812,440]} },
+  sebum:  { zones:["forehead","nose","chin"], where:"이마 · 코 · 턱 (T존)", what:"오후에 번들거리는 곳", pts:{l:[640,205], r:[772,205]} },
+  firm:   { zones:["cornerL","cornerR","smileL","smileR","jawL","jawR","neck"], where:"눈가 · 팔자 · 턱선 · 목", what:"푸석하고 처져 보이는 곳", pts:{l:[548,352], r:[862,352]} },
+  multi:  { zones:["face"], where:"얼굴 전체", what:"기본 보습과 진정을 받쳐 줘", pts:{l:[585,420], r:[825,420]} }
+};
+const GLOW = { bright:"#ffc400", calm:"#19e06e", hydra:"#1f8fff", barrier:"#ff7a00", sebum:"#12e0d4", firm:"#ff3d8b", multi:"#a56bff" };
+function dotsFor(k, b){
+    const z = CAP_ZONES[k], soft = z.zones.length === 1 && z.zones[0] === "face";
+    const specs = [...z.zones.map((n, i) => ({ p: Z[n].p, i, w: soft ? .62 : 1 })), ...(z.strong || []).map((n, i) => ({ p: Z[n].p, i: i + z.zones.length, w: 1 }))];
+    const S = 15, H = S * .866, groups = specs.map(() => []);
+    const rnd = (x, y, n) => { const t = Math.sin(x * 12.9898 + y * 78.233 + n * 37.719) * 43758.5453; return t - Math.floor(t); };
+    let row = 0;
+    for (let y = 40; y <= 750; y += H, row++) {
+      for (let x0 = 470 + (row % 2 ? S / 2 : 0); x0 <= 940; x0 += S) {
+        const x = x0 + (rnd(x0, y, 1) - .5) * S * .22, yy = y + (rnd(x0, y, 2) - .5) * S * .22;   // 살짝 흐트러뜨려 격자 느낌을 줄임
+        let best = 0, bi = -1;
+        specs.forEach((sp, j) => {
+          const { cx, cy, rx, ry, rot } = sp.p, t = rot * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t), dx = x - cx, dy = yy - cy;
+          const I = Math.pow(Math.max(0, 1 - Math.hypot((dx * c + dy * sn) / rx, (-dx * sn + dy * c) / ry)), 1.15) * sp.w;
+          if (I > best) { best = I; bi = j; }
+        });
+        if (bi < 0 || best < .1) continue;
+        // 중심에서도 점이 서로 붙지 않도록 크기 상한을 낮추고, 크기를 조금씩 다르게
+        const r = Math.max(1.5, S * .5 * .78 * Math.pow(best, .8) * (.85 + rnd(x0, y, 3) * .3));
+        groups[bi].push(`<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r.toFixed(2)}"/>`);
+      }
+    }
+    return `<g class="fm-layer" data-k="${k}" style="--b:${k === b ? .5 : 0}s" fill="${GLOW[k]}" fill-opacity=".88">${groups.map((g, j) => `<g class="fm-z" style="--d:${(specs[j].i * .13).toFixed(2)}s">${g.join("")}</g>`).join("")}</g>`;
+}
+let fmUid = 0;
+function faceMap(a, b){
+  const id = ++fmUid, V = FM_VB;
+  const pct = (v, o, d) => ((v - o) / d * 100).toFixed(2);
+  const pin = (k, side) => {
+    const [px, py] = CAP_ZONES[k].pts[side], c = CAPS[k].color;
+    const ex = side === "l" ? V.x + V.w * .27 : V.x + V.w * .73;
+    return `<g class="fm-pin" data-k="${k}" style="--b:${k === b ? .5 : 0}s"><path d="M${px} ${py}H${ex}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle class="fm-ping" cx="${px}" cy="${py}" r="9" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${px}" cy="${py}" r="8" fill="#fff" stroke="${c}" stroke-width="4"/></g>`;
+  };
+  const tag = (k, side) => {
+    const py = CAP_ZONES[k].pts[side][1], w = 236, x = side === "l" ? V.x + 18 : V.x + V.w - 18 - w;
+    return `<foreignObject class="fm-tagfo" data-k="${k}" x="${x}" y="${py - 56}" width="${w}" height="112"><div xmlns="http://www.w3.org/1999/xhtml" class="fm-tw ${side}"><div class="fm-tg" style="--c:${CAPS[k].color}"><b><i></i>${CAPS[k].name}</b><span>${CAP_ZONES[k].where}</span></div></div></foreignObject>`;
+  };
+  // 도트 표현: 육각 격자 점의 크기를 부위 중심에서 가장자리로 갈수록 줄여서(하프톤) 부위와 세기를 보여 줌
+  const dots = k => dotsFor(k, b);
+  const row = k => `<div class="fm-row" data-k="${k}"><i style="background:${CAPS[k].color}"></i><span><b>${CAPS[k].name}</b> · ${CAP_ZONES[k].where}<br><small>${CAP_ZONES[k].what}</small></span></div>`;
+  return `<div class="facewrap" id="fm${id}">
+    <div class="fm-head"><div><span class="kicker">WHERE IT WORKS</span><h4>이 캡슐이 닿는 곳</h4></div><button type="button" class="fm-fold" aria-expanded="true">접기 ◂</button></div>
+    <div class="fm-body"><div class="fm-card"><svg class="fm-svg" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" role="img" aria-label="${CAPS[a].name}, ${CAPS[b].name} 캡슐이 작용하는 얼굴 부위">
+      <defs><mask id="fmm${id}" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1408" height="768"><image href="${FM_HEAD}" x="440" y="30" width="540" height="720"/></mask></defs>
+      <image href="${FM_HEAD}" x="440" y="30" width="540" height="720"/>
+      <g mask="url(#fmm${id})">${dots(a)}${dots(b)}</g>
+      ${pin(a, "l")}${pin(b, "r")}${tag(a, "l")}${tag(b, "r")}
+    </svg></div>
+    <div class="fm-tabs" role="group" aria-label="캡슐 선택">
+      <button type="button" data-m="both" aria-pressed="true">둘 다</button>
+      <button type="button" data-m="${a}" aria-pressed="false"><i style="background:${CAPS[a].color}"></i>${CAPS[a].name}</button>
+      <button type="button" data-m="${b}" aria-pressed="false"><i style="background:${CAPS[b].color}"></i>${CAPS[b].name}</button>
+      <button type="button" class="fm-motion" aria-pressed="false">움직임 멈추기</button>
+      <button type="button" class="fm-txt" aria-pressed="false">설명 보기</button>
+    </div>
+    <div class="fm-legend">${row(a)}${row(b)}</div>
+    <p class="fm-note">참고용 그림이야. 실제 느낌과 부위는 사람마다 달라.</p>
+    </div>
+  </div>`;
+}
+function bindFM(){
+  const w = document.getElementById("fm" + fmUid); if(!w) return;
+  if(matchMedia("(max-width:860px)").matches) w.querySelector(".fm-svg").setAttribute("preserveAspectRatio","xMidYMid slice");   // 휴대폰: 얼굴이 칸을 꽉 채우게
+  const set = m => {
+    w.querySelectorAll(".fm-tabs button[data-m]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === m)));
+    w.querySelectorAll(".fm-layer,.fm-pin,.fm-tagfo,.fm-row").forEach(x => x.classList.toggle("is-off", !(m === "both" || x.dataset.k === m)));
+  };
+  w.querySelectorAll(".fm-tabs button[data-m]").forEach(x => x.onclick = () => set(x.dataset.m));
+  const fold = w.querySelector(".fm-fold");
+  fold.onclick = () => { const f = w.classList.toggle("is-fold"); fold.setAttribute("aria-expanded", String(!f)); fold.textContent = f ? "펼치기 ▸" : "접기 ◂"; };
+  const tx = w.querySelector(".fm-txt");
+  tx.onclick = () => { const on = w.classList.toggle("show-text"); tx.setAttribute("aria-pressed", String(on)); tx.textContent = on ? "설명 숨기기" : "설명 보기"; };
+  const mo = w.querySelector(".fm-motion");
+  mo.onclick = () => { const still = w.classList.toggle("fm-still"); mo.setAttribute("aria-pressed", String(still)); mo.textContent = still ? "움직임 켜기" : "움직임 멈추기"; };
+}
+
+function showRes(){
+  const [a,b] = pick(), A = CAPS[a], B = CAPS[b];
+  const key = [a,b].sort().join("+");
+  const note = b==="multi" ? `${A.name} 캡슐에 판테놀 멀티 캡슐을 더해 보습과 진정을 받쳐 줬어.` : (PAIR_NOTE[key] || "두 캡슐이 서로 겹치지 않게 골랐어.");
+  const calm = Object.values(ans).every(v=>v===0);
+  $("qbox").innerHTML = `<div class="res">
+      ${bottle(A.color,B.color,A.name+"·"+B.name+" 추천 앰플")}
+      <div>
+        <span class="kicker">YOUR CAPSULES</span>
+        <h3>${A.name} + ${B.name}</h3>
+        ${calm?`<p class="lead" style="font-size:14px">지금은 크게 신경 쓸 고민이 없어. 기본 보습 조합으로 시작해.</p>`:""}
+        <div class="pair">
+          <div><i style="background:${A.color}"></i><span><b>${A.name}</b> · ${A.ing.slice(0,3).join(", ")}<br>${A.desc}</span></div>
+          <div><i style="background:${B.color}"></i><span><b>${B.name}</b> · ${B.ing.slice(0,3).join(", ")}<br>${B.desc}</span></div>
+        </div>
+        <p class="note">${note}</p>
+      </div>
+    </div>
+    <div class="qnav"><button class="btn line" type="button" id="qre">다시 하기</button><a class="btn" href="signup.html">이 조합으로 시작</a></div>`;
+  $("sidefig").innerHTML = faceMap(a,b); bindFM();
+  renderCaps([a,b]);
+  $("qre").onclick = ()=>{ for(const k in ans) delete ans[k]; qi = 0; renderCaps(); renderQ(); };
+}
+renderQ();
+
+// ----- 디자인 시안 전환 (#sian3 으로 열면 고정 + 선택 바 숨김) -----
+const SIANS = [
+  { n:1, name:"누아르",       dot:"#e4e5ea" },
+  { n:2, name:"라보",         dot:"#0f1e28" },
+  { n:3, name:"캡슐 팝",      dot:"#7a3fe0" },
+  { n:4, name:"미드나잇 글래스", dot:"#9fd7ff" },
+  { n:5, name:"아이보리 잉크", dot:"#264d3e" }
+];
+function setSian(n){
+  const s = SIANS.find(x=>x.n===n) || SIANS[0];
+  document.documentElement.setAttribute("data-sian", s.n);
+  document.querySelectorAll("#sian button").forEach(b=>b.setAttribute("aria-pressed", String(Number(b.dataset.n)===s.n)));
+  try{ localStorage.setItem("menomen-landing-sian", s.n); }catch(e){}
+}
+SIANS.forEach(s=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.n = s.n; b.title = `시안 ${s.n} · ${s.name}`;
+  b.innerHTML = `<i style="background:${s.dot}"></i>${s.n}<span>${s.name}</span>`;
+  b.onclick = ()=>setSian(s.n);
+  $("sian").appendChild(b);
+});
+(function(){
+  let n = Number(new URLSearchParams(location.search).get("sian"));
+  const h = location.hash.match(/^#sian(\d)$/);
+  if(h){ n = Number(h[1]); $("sian").hidden = true; }
+  if(!n){ try{ n = Number(localStorage.getItem("menomen-landing-sian")); }catch(e){} }
+  // 디자인은 6번으로 고정. 예전에는 여기서 1번(어두운 디자인)으로 바꿨다가 맨 아래에서 6번으로 되돌려서, 느린 연결에서 어두운 화면이 번쩍였음
+  document.documentElement.setAttribute("data-sian", "6"); $("sian").hidden = true;
+})();
+</script>
+
+<script>
+/* ===== 추가 섹션 동작: 후기 필터 ===== */
+(function(){
+  const el = id => document.getElementById(id);
+
+  /* ----- 예시 후기: 공개 전 실제 후기로 교체 ----- */
+  const REVIEWS = [
+    ["buyer","여성·20대 후반·선물 구독 4개월","남친이 처음으로 먼저 바르더라고요. 하나만 바르면 끝이라니까 귀찮다는 핑계가 없어짐.","카밍·70ml"],
+    ["user","남성·30대 초반·6개월","여친이 사줘서 억지로 썼는데 면도하고 안 따가워서 계속 씀. 떨어질 때쯤 알아서 옴.","카밍·50ml"],
+    ["buyer","여성·30대 초반·선물 구독 7개월","제 스킨 몰래 쓰는 거 끝났어요. 성분표 먼저 확인하고 샀는데 무난해서 안심.","딥 모이스처·100ml"],
+    ["user","남성·20대 후반·3개월","오후만 되면 번들거렸는데 덜함. 끈적임 없어서 여름에도 바를 만함.","쿨 밸런스·70ml"],
+    ["buyer","여성·20대 중반·선물 구독 2개월","기념일 선물로 했는데 매달 택배 올 때마다 제 생각난대요. 선물 카드도 귀여움.","밸런스·70ml"],
+    ["user","남성·30대 중반·9개월","스킨 로션 따로 사는 게 일이었는데 이제 신경 끔. 진단 다시 해서 겨울용으로 바꿈.","딥 모이스처·70ml"]
+  ];
+  const list = el("rvList");
+  list.innerHTML = REVIEWS.map(([who,meta,text,item])=>`<li data-who="${who}">
+    <span class="rv-who">${who === "buyer" ? "사준 사람" : "쓰는 사람"}</span>
+    <span class="rv-meta">${meta}</span>
+    <p class="rv-text">"${text}"</p>
+    <span class="rv-item">${item} · 예시 후기</span></li>`).join("");
+  el("rvFilters").addEventListener("click", e=>{
+    const btn = e.target.closest("button"); if(!btn) return;
+    const f = btn.dataset.f;
+    el("rvFilters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+    list.querySelectorAll("li").forEach(li=>{ li.hidden = f !== "all" && li.dataset.who !== f; });
+    list.scrollLeft = 0;
+  });
+})();
+</script>
+<script src="mom-track.js"></script>
+<script>/* 소프트 미니멀 디자인 고정 (시안 선택 바는 숨김) */
+document.documentElement.setAttribute("data-sian","6");document.getElementById("sian").hidden=true;</script>
+<script>
+/* 후기를 늘리려면 아래 목록에 한 줄씩 추가하면 됩니다. */
+(function(){
+  const LIB = [
+    { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@예시_01", q:"남자친구 생일에 보냈는데 영상 찍어서 보내줬어요. 두 색이 섞이는 게 신기하대요.", item:"진정 + 수분" },
+    { src:"review/intact.jpg", cap:"터뜨리기 전",        who:"@예시_02", q:"병이 예뻐서 처음엔 책상에 그냥 올려놨어요. 터뜨리기 전 모습이 은근 마음에 들어요.", item:"브라이트닝 + 수분" },
+    { src:"review/zoom.mp4",   cap:"캡슐 두 알",          who:"@예시_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
+    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@예시_04", q:"톡 터지는 맛에 아침에 일어남. 이거 하나로 세수 끝나고 할 일이 끝나요.", item:"진정 + 장벽·영양" },
+    { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@예시_05", q:"남편이 흔들어서 섞는 게 재밌대요. 귀찮아하던 사람이 요즘은 먼저 챙겨요.", item:"진정 + 수분" },
+    { src:"review/product.webp", cap:"MAN O MAN",        who:"@예시_06", q:"향이 없어서 부담 없고, 바르고 나서 끈적임도 덜해서 좋아요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_beige.jpg", cap:"아침 세안 후", who:"@예시_07", q:"아침에 세수하고 바로 쓰기 좋다고 하더라고요. 선물 카드에 쓴 말도 읽었대요.", item:"진정 + 수분" },
+    { src:"review/tone_ph_marble.jpg", cap:"욕실 선반 위", who:"@예시_08", q:"욕실 선반에 올려놓으면 깔끔해 보여요. 병이 지저분해 보이지 않아서 마음에 들어요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_close.jpg", cap:"캡슐 가까이", who:"@예시_09", q:"친구 생일 선물이었는데 캡슐 색 보고 이게 뭐냐면서 먼저 열어봤대요.", item:"진정 + 장벽·영양" },
+    { src:"review/tone_ph_three.jpg", cap:"이번 주 세 병", who:"@예시_10", q:"이번 주에 세 병 썼어요. 면도하고 나서 바르면 편안한 느낌이라 자주 손이 가요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_lay.jpg", cap:"눕혀 놓고 한 컷", who:"@예시_11", q:"선물 고를 때마다 고민이었는데 매달 오니까 계속 생각해 주는 느낌이라 좋대요.", item:"진정 + 수분" },
+    { src:"review/tone_ph_tray.jpg", cap:"일주일치 한 상자", who:"@예시_12", q:"한 상자에 담겨 오니까 일주일 동안 신경 쓸 게 없어요. 하나씩 꺼내 쓰면 끝.", item:"진정 + 수분" }
+  ];
+  const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
+  const isVideo = s => /\.(mp4|webm)$/i.test(s);
+  const media = (s,alt,big) => isVideo(s)
+    ? `<video src="${s}" muted loop playsinline preload="metadata" aria-label="${alt}"${big?" autoplay controls":""}></video>`
+    : `<img src="${s}" alt="${alt}">`;
+  const COLOR={"진정":"#2EA84F","수분":"#3B9BE8","브라이트닝":"#F2D43A","장벽·영양":"#F0813A"};
+  const buyer = i => i%2===0;
+  row.innerHTML = LIB.map((r,i)=>`<li data-who="${buyer(i)?"buyer":"user"}">
+    <div class="lib-card">
+      <button type="button" class="open" data-i="${i}" aria-label="${r.cap} 크게 보기">${media(r.src,r.cap)}</button>
+      <span class="lib-tag">${r.src.includes("ph_")?"임시 사진":"AI 연출"}</span>
+    </div>
+    <b class="lib-cap">${r.cap}</b>
+    ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
+    <span class="lib-who">${buyer(i)?"사준 사람":"쓰는 사람"} · 예시</span>
+    <span class="lib-combo">${r.item.split(" + ").map(n=>`<i style="background:${COLOR[n]}"></i>`).join("")}${r.item}</span>
+  </li>`).join("");
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.5});
+  row.querySelectorAll("video").forEach(v=>{ v.muted=true; io.observe(v); });
+  let filled = LIB.map((r,i)=>i);
+  let now = 0;
+  const show = i => { now=i; box.innerHTML = media(LIB[i].src, LIB[i].cap, true); const v=box.querySelector("video"); if(v) v.muted=true; };
+  row.addEventListener("click", e=>{
+    const b=e.target.closest(".open"); if(b){ show(Number(b.dataset.i)); view.showModal(); }
+  });
+  view.addEventListener("click", e=>{
+    if(e.target===view) return view.close();
+    const b=e.target.closest("[data-s]"); if(!b) return;
+    const s=Number(b.dataset.s); if(!s) return view.close();
+    show(filled[(filled.indexOf(now)+s+filled.length)%filled.length]);
+  });
+  view.addEventListener("close", ()=>{ box.innerHTML=""; });
+  document.querySelector(".lib-nav.prev").onclick=()=>row.scrollBy({left:-row.clientWidth*.8,behavior:"smooth"});
+  document.querySelector(".lib-nav.next").onclick=()=>row.scrollBy({left:row.clientWidth*.8,behavior:"smooth"});
+  document.querySelector(".lib-chips").addEventListener("click", e=>{
+    const c=e.target.closest("button"); if(!c) return;
+    document.querySelectorAll(".lib-chips button").forEach(x=>x.setAttribute("aria-pressed", x===c));
+    [...row.children].forEach(li=>li.hidden = c.dataset.f!=="all" && li.dataset.who!==c.dataset.f);
+    filled=[...row.children].map((li,i)=>li.hidden?-1:i).filter(i=>i>=0);
+    row.scrollLeft=0;
+  });
+})();
+</script>
+<script>
+/* 옆으로 넘기는 목록(캡슐 7종·후기): 화살표(2장씩) · 마우스 끌기 · 터치 스와이프 */
+(function(){
+  function carousel(wrapId, gridId, mediaSel){
+    var wrap = document.getElementById(wrapId), g = document.getElementById(gridId); if (!wrap || !g) return;
+    var prev = wrap.querySelector('.prev, .cap-prev'), next = wrap.querySelector('.next, .cap-next'); if (!prev || !next) return;
+    function w(){ var c = g.firstElementChild; return c ? c.getBoundingClientRect().width + 14 : 1; }
+    function sync(){
+      prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2;
+      var m = mediaSel && g.querySelector(mediaSel);
+      wrap.style.setProperty('--navtop', m ? (m.offsetTop + m.offsetHeight / 2) + 'px' : '50%');   // 화살표를 사진 세로 가운데에
+    }
+    prev.onclick = function(){ g.scrollBy({ left: -w() * 2 }); };
+    next.onclick = function(){ g.scrollBy({ left: w() * 2 }); };
+    g.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
+    var down = false, sx = 0, sl = 0, moved = false;
+    g.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
+    window.addEventListener('pointermove', function(e){ if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; g.classList.add('dragging'); } if (moved) g.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', function(){
+      if (!down) return; down = false;
+      if (g.classList.contains('dragging')) { g.classList.remove('dragging'); g.scrollTo({ left: Math.round(g.scrollLeft / w()) * w(), behavior: 'smooth' }); }   // 가장 가까운 카드에 맞춤
+    });
+  }
+  carousel('capWrap', 'capgrid', '.capimg');
+  carousel('vcWrap', 'vcGrid', null);
+})();
+</script>
+<script>
+document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
+</script>
+<script src="sub-route.js"></script>
+<script src="login-modal.js"></script>
+</body>
+</html>
