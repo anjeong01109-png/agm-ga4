@@ -32,3 +32,11 @@
 member_type_selected, survey_started, survey_question_answered, survey_completed,
 landing_viewed, cta_clicked, subscribe_clicked, diagnosis_started, diagnosis_completed,
 section_viewed, formula_tab_selected, ingredients_expanded, review_filter_selected, design_variant_selected
+
+## 가상 데이터 (2026-12-07 추가)
+- 스크립트: `manoman/sample_data/generate_sample_v2.py` (`--dry-run` / `--send`)
+- 기간 2026-09-07 ~ 2026-12-06, 가상 사용자 3,997명, 이벤트 30,036건 → default 프로젝트로 전송 완료
+- 표시: 유저 속성 `is_sample = true`, `sample_set = v2` (차트 필터는 `gp:sample_set`), device_id `sample2-xxxxx`
+- 이벤트 이름은 이 폴더의 코드와 같음 (landing_viewed, subscribe_clicked, subscription_started, gift_payment_completed …)
+- 구독 퍼널(1일 이내): landing_viewed 4,055 → subscribe_clicked 758 → subscribe_page_viewed 405 → checkout_opened 338 → subscription_started 78
+- 선물 결제 127건 (남자친구 메시지가 가장 많음, 추석·빼빼로·크리스마스 시즌에 증가)
