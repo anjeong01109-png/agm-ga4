@@ -62,6 +62,17 @@
       (all[key] || []).forEach(function (c) { if (norm(c.code) === n) c.usedAt = new Date().toISOString(); });
       write(all);
     },
+    // 쿠폰으로 결제한 사람에게 사용자 속성을 붙임 (앰플리튜드 사용자 목록·코호트에서 바로 걸러내기용)
+    markRedeemedUser: function (c, cd) {
+      try {
+        if (!window.amplitude || !window.amplitude.Identify) return;
+        var id = new window.amplitude.Identify();
+        id.set('xmas_coupon_redeemed', true);
+        id.setOnce('xmas_coupon_redeemed_date', new Date().toISOString().slice(0, 10));
+        id.set('xmas_coupon_discount', cd);
+        window.amplitude.identify(id);
+      } catch (e) {}
+    },
     copy: function (text, btn) {
       var ok = function () { if (btn) { var t = btn.textContent; btn.textContent = '복사됐어요'; setTimeout(function () { btn.textContent = t; }, 1400); } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ok); else ok();

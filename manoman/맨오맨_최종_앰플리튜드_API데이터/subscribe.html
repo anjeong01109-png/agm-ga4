@@ -452,7 +452,7 @@ pf.addEventListener('submit', e => {
   if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
   const { months, pct, cd, final } = pmCalc(), method = pf.pay2.value, used = pmCoupon;
   track('subscription_started', { months, discount_pct: pct, amount: final, method, coupon_type: used ? used.type : null, coupon_discount: cd });
-  if (used) { MomCoupon.markUsed(used.code); track('coupon_redeemed', { coupon_type: used.type, discount: cd, amount: final }); pmCoupon = null; }
+  if (used) { MomCoupon.markUsed(used.code); track('coupon_redeemed', { coupon_type: used.type, discount: cd, amount: final }); MomCoupon.markRedeemedUser(used, cd); pmCoupon = null; }
   done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(final)}${used ? ' (쿠폰 -' + won(cd) + ')' : ''}. 이제 내 피부에 맞는 캡슐 두 개를 정해 볼게요.`, []);
   $('doneBox').classList.add('wide'); startDiag();
 });
